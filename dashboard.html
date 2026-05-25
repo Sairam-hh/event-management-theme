@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — NEXUS 2026</title>
+<meta name="description" content="Manage your tickets, schedule, and bookings for NEXUS 2026."/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06070d;--bg-2:#0b0d18;--surface:rgba(255,255,255,.04);--text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.08);--primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;--grad:linear-gradient(135deg,#7c5cff,#22d3ee 50%,#ff4f9d);--glow:0 0 40px rgba(124,92,255,.35);--r:16px}
+body.light{--bg:#f5f6fb;--bg-2:#fff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08);--glow:0 0 30px rgba(124,92,255,.25)}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+
+/* Sidebar */
+.side{background:var(--bg-2);border-right:1px solid var(--border);padding:24px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;transition:transform .35s}
+.side .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:30px}
+.logo-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.side nav{display:flex;flex-direction:column;gap:4px}
+.side nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:var(--muted);font-size:.92rem;transition:.25s;position:relative}
+.side nav a i{width:18px;text-align:center}
+.side nav a:hover{color:var(--text);background:var(--surface);transform:translateX(4px)}
+.side nav a.active{color:#fff;background:var(--grad);box-shadow:var(--glow)}
+.side .label{text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-size:.7rem;margin:20px 0 8px;padding-left:14px}
+
+.side-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--border)}
+.profile{display:flex;align-items:center;gap:10px;padding:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700;font-size:.9rem}
+.profile small{color:var(--muted);font-size:.75rem;display:block}
+
+/* Main */
+.main{padding:24px 32px;max-width:1400px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+.search{flex:1;max-width:380px;position:relative}
+.search input{width:100%;padding:11px 16px 11px 42px;background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--text);font-family:inherit;outline:none;font-size:.9rem}
+.search input:focus{border-color:var(--primary)}
+.search i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--text);cursor:pointer;transition:.3s;position:relative}
+.icon-btn:hover{border-color:var(--primary);transform:translateY(-2px)}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px var(--bg)}
+.hamburger{display:none}
+
+/* Banner */
+.banner{background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(34,211,238,.15),rgba(255,79,157,.15));border:1px solid var(--border);border-radius:20px;padding:30px;margin-bottom:24px;position:relative;overflow:hidden;animation:fadeUp .6s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.banner::after{content:"";position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:var(--grad);filter:blur(60px);opacity:.4;border-radius:50%}
+.banner h2{font-size:1.6rem;margin-bottom:6px;position:relative}
+.banner p{color:var(--muted);position:relative}
+.banner .btn{margin-top:14px;position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--grad);color:#fff;font-weight:600;font-size:.88rem;border:none;cursor:pointer;text-decoration:none}
+
+/* Stats cards */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:.3s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-4px);border-color:var(--primary);box-shadow:0 20px 60px -20px rgba(124,92,255,.3)}
+.stat .ic{width:42px;height:42px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;margin-bottom:14px}
+.stat h3{font-size:1.8rem;font-family:'Space Grotesk',sans-serif}
+.stat .lbl{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.stat .trend{color:#22c55e;font-size:.78rem;margin-top:6px;display:flex;align-items:center;gap:4px}
+
+/* Grid layout */
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:24px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px}
+.panel-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel-h h3{font-size:1.05rem}
+.panel-h a{color:var(--accent);font-size:.85rem}
+
+/* Chart placeholder */
+.chart{height:240px;background:linear-gradient(180deg,rgba(124,92,255,.18),transparent);border-radius:12px;position:relative;display:flex;align-items:flex-end;gap:8px;padding:16px}
+.bar{flex:1;background:var(--grad);border-radius:6px 6px 0 0;transition:height 1s cubic-bezier(.2,.7,.2,1);position:relative;min-height:4px}
+.bar:hover::after{content:attr(data-v);position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--bg-2);border:1px solid var(--border);padding:2px 8px;border-radius:6px;font-size:.7rem;white-space:nowrap}
+
+/* Table */
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{text-align:left;padding:12px 8px;font-size:.88rem;border-bottom:1px solid var(--border)}
+.table th{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:.72rem;font-weight:500}
+.table tr{transition:.2s}
+.table tbody tr:hover{background:var(--surface)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:600}
+.b-go{background:rgba(34,197,94,.15);color:#22c55e}
+.b-pend{background:rgba(245,158,11,.15);color:#f59e0b}
+.b-vip{background:linear-gradient(135deg,#7c5cff,#ff4f9d);color:#fff}
+
+/* Notifications */
+.notif{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.notif:last-child{border:none}
+.notif .ic{width:36px;height:36px;border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--accent);flex-shrink:0}
+.notif p{font-size:.88rem;margin-bottom:2px}
+.notif small{color:var(--muted);font-size:.75rem}
+
+/* Activities + Calendar */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
+.act{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.act:last-child{border:none}
+.act .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);margin-top:6px;flex-shrink:0}
+.act p{font-size:.88rem}
+.act small{color:var(--muted);font-size:.75rem}
+
+/* Calendar */
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-h h4{font-size:1rem}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grid .d{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-size:.82rem;color:var(--muted);cursor:pointer;transition:.2s;position:relative}
+.cal-grid .d.head{color:var(--muted);font-weight:600;font-size:.7rem;text-transform:uppercase;cursor:default}
+.cal-grid .d:not(.head):hover{background:var(--surface);color:var(--text)}
+.cal-grid .d.today{background:var(--grad);color:#fff;font-weight:700}
+.cal-grid .d.has::after{content:"";position:absolute;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--pink)}
+
+/* Progress (ticket summary) */
+.prog{margin-bottom:14px}
+.prog-h{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:6px}
+.bar-bg{height:8px;background:var(--surface);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;background:var(--grad);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1);border-radius:999px}
+
+@media(max-width:1080px){.grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+@media(max-width:780px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;top:0;left:0;z-index:100;width:260px;transform:translateX(-100%);box-shadow:0 0 40px rgba(0,0,0,.5)}
+  .side.open{transform:translateX(0)}
+  .hamburger{display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;color:var(--text);cursor:pointer}
+  .main{padding:20px}
+}
+
+.logo-img{
+  width:110px;
+  height:42px;
+  object-fit:contain;
+  border-radius:10px;
+  background:#fff;
+  padding:5px;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+  
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="side" id="side">
+    <!-- <div class="logo"><span class="logo-dot"></span> NEXUS<span class="grad-text">26</span></div> -->
+     <a class="nav-logo" href="index.html">
+    <!-- LOGO IMAGE -->
+    <img 
+      src="./stackly_blue_color_logo.png" 
+      alt="CareFirst Logo"
+      class="logo-img">
+      </a>
+    <nav>
+      <a href="#" class="active"><i class="fa-solid fa-grip"></i> Overview</a>
+      <a href="#"><i class="fa-solid fa-ticket"></i> My Tickets</a>
+      <a href="#"><i class="fa-regular fa-calendar"></i> Schedule</a>
+      <a href="#"><i class="fa-solid fa-users"></i> Speakers</a>
+      <a href="#"><i class="fa-solid fa-map"></i> Venue Map</a>
+      <div class="label">Account</div>
+      <a href="#"><i class="fa-solid fa-user"></i> Profile</a>
+      <a href="#"><i class="fa-solid fa-credit-card"></i> Billing</a>
+      <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+      <a href="index.html"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign out</a>
+    </nav>
+    <div class="side-foot">
+      <div class="profile">
+        <div class="avatar">AR</div>
+        <div><div style="font-size:.9rem;font-weight:600">Alex Rivera</div><small>alex@vector.io</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <button class="hamburger" id="ham"><i class="fa-solid fa-bars"></i></button>
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input placeholder="Search sessions, speakers, venues…"/></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+        <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+        <div class="avatar" style="cursor:pointer">AR</div>
+      </div>
+    </div>
+
+    <!-- Welcome banner -->
+    <div class="banner">
+      <h2>Welcome back, <span class="grad-text">Alex</span> 👋</h2>
+      <p>Your Pro pass is confirmed. NEXUS 2026 starts in <strong id="bDays">42 days</strong>.</p>
+      <a href="#" class="btn">View full schedule <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat"><div class="ic"><i class="fa-solid fa-ticket"></i></div><div class="lbl">My Tickets</div><h3 class="counter" data-target="3">0</h3><div class="trend"><i class="fa-solid fa-arrow-up"></i> Pro pass active</div></div>
+      <div class="stat"><div class="ic"><i class="fa-regular fa-calendar"></i></div><div class="lbl">Sessions saved</div><h3 class="counter" data-target="18">0</h3><div class="trend"><i class="fa-solid fa-arrow-up"></i> +4 this week</div></div>
+      <div class="stat"><div class="ic"><i class="fa-solid fa-users"></i></div><div class="lbl">Connections</div><h3 class="counter" data-target="47">0</h3><div class="trend"><i class="fa-solid fa-arrow-up"></i> +12 this week</div></div>
+      <div class="stat"><div class="ic"><i class="fa-solid fa-trophy"></i></div><div class="lbl">Points earned</div><h3 class="counter" data-target="2340">0</h3><div class="trend"><i class="fa-solid fa-arrow-up"></i> Top 8%</div></div>
+    </div>
+
+    <!-- Grid: chart + notifications -->
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-h"><h3>Bookings overview</h3><a href="#">Last 7 days</a></div>
+        <div class="chart" id="chart"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h3>Notifications</h3><a href="#">Clear all</a></div>
+        <div class="notif"><div class="ic"><i class="fa-solid fa-check"></i></div><div><p>Your Pro pass is confirmed.</p><small>2 hours ago</small></div></div>
+        <div class="notif"><div class="ic"><i class="fa-solid fa-microphone"></i></div><div><p>New speaker added: Dr. Lena Park</p><small>5 hours ago</small></div></div>
+        <div class="notif"><div class="ic"><i class="fa-solid fa-calendar-plus"></i></div><div><p>Workshop "Building on Web3" added to your schedule.</p><small>1 day ago</small></div></div>
+        <div class="notif"><div class="ic"><i class="fa-solid fa-gift"></i></div><div><p>You unlocked 500 reward points.</p><small>2 days ago</small></div></div>
+      </div>
+    </div>
+
+    <!-- Events table -->
+    <div class="panel" style="margin-bottom:24px">
+      <div class="panel-h"><h3>Upcoming sessions</h3><a href="#">View all</a></div>
+      <table class="table">
+        <thead><tr><th>Session</th><th>Speaker</th><th>Date</th><th>Venue</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><strong>The AI Frontier</strong></td><td>Sam Carter</td><td>Mar 18, 09:00</td><td>Hall A</td><td><span class="badge b-go">Confirmed</span></td></tr>
+          <tr><td><strong>Building on Web3</strong></td><td>Maya Iyer</td><td>Mar 19, 11:00</td><td>Lab 3</td><td><span class="badge b-go">Confirmed</span></td></tr>
+          <tr><td><strong>Founder Dinner</strong></td><td>—</td><td>Mar 19, 19:30</td><td>Lounge</td><td><span class="badge b-vip">VIP</span></td></tr>
+          <tr><td><strong>Startup Launchpad</strong></td><td>40 startups</td><td>Mar 20, 14:00</td><td>Pavilion</td><td><span class="badge b-pend">Waitlist</span></td></tr>
+          <tr><td><strong>Closing Keynote</strong></td><td>Eva Lindgren</td><td>Mar 20, 18:00</td><td>Hall A</td><td><span class="badge b-go">Confirmed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Activities + Calendar -->
+    <div class="row2">
+      <div class="panel">
+        <div class="panel-h"><h3>Recent activity</h3></div>
+        <div class="act"><div class="dot"></div><div><p>You bookmarked "The AI Frontier".</p><small>Today, 10:24</small></div></div>
+        <div class="act"><div class="dot"></div><div><p>Connected with <strong>Priya Raman</strong>.</p><small>Yesterday, 16:02</small></div></div>
+        <div class="act"><div class="dot"></div><div><p>Upgraded to Pro pass.</p><small>3 days ago</small></div></div>
+        <div class="act"><div class="dot"></div><div><p>Joined NEXUS 2026 — welcome!</p><small>5 days ago</small></div></div>
+      </div>
+      <div class="panel">
+        <div class="cal-h"><h4 id="calTitle">March 2026</h4><div><button class="icon-btn" style="width:32px;height:32px" id="prevM"><i class="fa-solid fa-chevron-left"></i></button> <button class="icon-btn" style="width:32px;height:32px" id="nextM"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+        <div class="cal-grid" id="cal"></div>
+      </div>
+    </div>
+
+    <!-- Ticket booking summary with progress -->
+    <div class="panel">
+      <div class="panel-h"><h3>Ticket summary</h3><a href="#">Details</a></div>
+      <div class="prog"><div class="prog-h"><span>Pro pass</span><span>1 of 1 used</span></div><div class="bar-bg"><div class="bar-fill" data-w="100"></div></div></div>
+      <div class="prog"><div class="prog-h"><span>Workshop credits</span><span>4 of 6 used</span></div><div class="bar-bg"><div class="bar-fill" data-w="66"></div></div></div>
+      <div class="prog"><div class="prog-h"><span>Networking events</span><span>2 of 5 booked</span></div><div class="bar-bg"><div class="bar-fill" data-w="40"></div></div></div>
+      <div class="prog"><div class="prog-h"><span>Reward points</span><span>2,340 / 3,000 to Gold</span></div><div class="bar-bg"><div class="bar-fill" data-w="78"></div></div></div>
+    </div>
+  </main>
+</div>
+
+<script>
+// Sidebar toggle
+const side=document.getElementById('side'),ham=document.getElementById('ham');
+ham&&(ham.onclick=()=>side.classList.toggle('open'));
+
+// Theme
+const tb=document.getElementById('themeBtn');
+if(localStorage.getItem('theme')==='light'){document.body.classList.add('light');tb.innerHTML='<i class="fa-solid fa-sun"></i>'}
+tb.onclick=()=>{document.body.classList.toggle('light');const l=document.body.classList.contains('light');localStorage.setItem('theme',l?'light':'dark');tb.innerHTML=l?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'};
+
+// Counters
+document.querySelectorAll('.counter').forEach(el=>{
+  const t=+el.dataset.target,d=1600,s=performance.now();
+  const tick=n=>{const p=Math.min(1,(n-s)/d);el.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+});
+
+// Chart
+const chart=document.getElementById('chart');
+const data=[28,42,35,58,71,52,84];
+data.forEach((v,i)=>{const b=document.createElement('div');b.className='bar';b.dataset.v=v+' bookings';chart.appendChild(b);setTimeout(()=>b.style.height=(v/100*220)+'px',i*120+200)});
+
+// Progress bars
+setTimeout(()=>document.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%'),300);
+
+// Calendar
+const cal=document.getElementById('cal'),title=document.getElementById('calTitle');
+let cur=new Date(2026,2,1);const has=[18,19,20];
+function renderCal(){
+  cal.innerHTML='';
+  const m=cur.getMonth(),y=cur.getFullYear();
+  title.textContent=cur.toLocaleString('en',{month:'long',year:'numeric'});
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{const x=document.createElement('div');x.className='d head';x.textContent=d;cal.appendChild(x)});
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++){const x=document.createElement('div');x.className='d';cal.appendChild(x)}
+  for(let i=1;i<=days;i++){const x=document.createElement('div');x.className='d';x.textContent=i;
+    if(y===2026&&m===2&&i===15)x.classList.add('today');
+    if(y===2026&&m===2&&has.includes(i))x.classList.add('has');
+    cal.appendChild(x);}
+}
+renderCal();
+document.getElementById('prevM').onclick=()=>{cur.setMonth(cur.getMonth()-1);renderCal()};
+document.getElementById('nextM').onclick=()=>{cur.setMonth(cur.getMonth()+1);renderCal()};
+
+// Days till event
+const days=Math.max(0,Math.floor((new Date('2026-03-18')-new Date())/864e5));
+document.getElementById('bDays').textContent=days+' days';
+</script>
+</body>
+</html>

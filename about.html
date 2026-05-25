@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About — NEXUS 2026</title>
+<meta name="description" content="The story, mission, and team behind NEXUS, the premier global tech conference."/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06070d;--bg-2:#0b0d18;--surface:rgba(255,255,255,.04);--text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.08);--primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;--grad:linear-gradient(135deg,#7c5cff,#22d3ee 50%,#ff4f9d);--glow:0 0 40px rgba(124,92,255,.45);--r:18px}
+html,body{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+body.light{--bg:#f5f6fb;--bg-2:#fff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08)}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+a{color:inherit;text-decoration:none}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:90px 0;position:relative}
+.section-title{font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:14px}
+.section-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 60px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+#preloader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#preloader.done{opacity:0;visibility:hidden}
+.loader-ring{width:64px;height:64px;border-radius:50%;border:3px solid transparent;border-top-color:var(--primary);border-right-color:var(--accent);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s}
+.nav.scrolled{background:rgba(6,7,13,.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+body.light .nav.scrolled{background:rgba(255,255,255,.7)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px}
+.logo-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.theme-toggle{background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);cursor:pointer;transition:.3s}
+.theme-toggle:hover{transform:rotate(20deg);border-color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(124,92,255,.7)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--primary)}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+
+.page-hero{padding:160px 0 80px;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:"";position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:var(--primary);filter:blur(120px);opacity:.3;border-radius:50%}
+.page-hero h1{font-size:clamp(2.5rem,6vw,4.5rem);position:relative}
+.page-hero p{color:var(--muted);max-width:640px;margin:20px auto 0;font-size:1.1rem;position:relative}
+
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Vision / Mission */
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vm-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:36px;position:relative;overflow:hidden;transition:.4s}
+.vm-card:hover{transform:translateY(-6px);border-color:var(--primary)}
+.vm-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--grad)}
+.vm-card i{font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px;display:block}
+.vm-card h3{font-size:1.6rem;margin-bottom:10px}
+.vm-card p{color:var(--muted)}
+
+/* Timeline */
+.timeline{position:relative;max-width:760px;margin:0 auto;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--grad)}
+.tl-item{position:relative;padding-bottom:40px}
+.tl-item::before{content:"";position:absolute;left:-28px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg)}
+.tl-year{font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;font-size:1.4rem}
+.tl-item h4{margin:4px 0 6px;font-size:1.1rem}
+.tl-item p{color:var(--muted);font-size:.95rem}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.team-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;text-align:center;transition:.4s;position:relative;overflow:hidden}
+.team-card::after{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s;z-index:0}
+.team-card:hover{transform:translateY(-8px) scale(1.02);border-color:transparent}
+.team-card:hover::after{opacity:.08}
+.team-card > *{position:relative;z-index:1}
+.team-avatar{width:96px;height:96px;border-radius:50%;background:var(--grad);margin:0 auto 16px;display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:700}
+.team-card h4{margin-bottom:4px}
+.team-card .role{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.team-social{display:flex;gap:10px;justify-content:center}
+.team-social a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--muted);transition:.3s;font-size:.85rem}
+.team-social a:hover{background:var(--grad);color:#fff}
+
+/* Skills */
+.skills{max-width:680px;margin:0 auto}
+.skill{margin-bottom:22px}
+.skill-head{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600;font-size:.95rem}
+.bar{height:8px;background:var(--surface);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
+.bar > span{display:block;height:100%;background:var(--grad);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1);border-radius:999px}
+
+/* Why us */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.why-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:.4s}
+.why-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 60px -20px rgba(34,211,238,.3)}
+.why-card i{width:48px;height:48px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;margin-bottom:14px;font-size:1.1rem}
+.why-card h4{margin-bottom:8px}
+.why-card p{color:var(--muted);font-size:.92rem}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;text-align:center}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;margin-top:8px}
+.stats{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* Footer */
+footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 30px;margin-top:60px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:40px}
+.foot-col h4{font-size:1rem;margin-bottom:18px;text-transform:uppercase;letter-spacing:.1em}
+.foot-col p,.foot-col a{color:var(--muted);font-size:.92rem;display:block;margin-bottom:10px;transition:.3s}
+.foot-col a:hover{color:var(--text);transform:translateX(4px)}
+.socials{display:flex;gap:12px;margin-top:16px}
+.socials a{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.3s;margin:0}
+.socials a:hover{background:var(--grad);color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:var(--glow);border-color:transparent}
+.foot-bot{border-top:1px solid var(--border);padding-top:24px;text-align:center;color:var(--muted);font-size:.88rem}
+
+#toTop{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;box-shadow:var(--glow);opacity:0;visibility:hidden;transition:.3s;z-index:99}
+#toTop.show{opacity:1;visibility:visible}
+
+@media (max-width:900px){.nav-links{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;padding:100px 30px;transition:.4s;border-left:1px solid var(--border)}.nav-links.open{right:0}.hamburger{display:block}.vm-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}section{padding:60px 0}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+.logo-img{
+  width:110px;
+  height:42px;
+  object-fit:contain;
+  border-radius:10px;
+  background:#fff;
+  padding:5px;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+  
+}
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="index.html">
+    <!-- LOGO IMAGE -->
+    <img 
+      src="./stackly_blue_color_logo.png" 
+      alt="CareFirst Logo"
+      class="logo-img">
+      </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+      <a href="signup.html" class="btn btn-primary">Get Pass</a>
+      <button class="hamburger" id="ham"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <h1>We build the rooms <br/>where <span class="grad-text">the future</span> happens</h1>
+    <p>NEXUS started as a 200-person rooftop gathering in 2019. Today it's the conference our industry doesn't want to miss.</p>
+  </div>
+</header>
+
+<!-- Vision / Mission -->
+<section>
+  <div class="container">
+    <div class="vm-grid">
+      <div class="vm-card reveal">
+        <i class="fa-solid fa-eye"></i>
+        <h3>Our vision</h3>
+        <p>A world where the people building tomorrow's technology have one shared space to think, debate, and ship together — without the noise.</p>
+      </div>
+      <div class="vm-card reveal">
+        <i class="fa-solid fa-bullseye"></i>
+        <h3>Our mission</h3>
+        <p>Curate the most rigorous, generous, and inspiring tech conference on the planet — and keep raising the bar every single year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <h2 class="section-title reveal">Our <span class="grad-text">journey</span></h2>
+    <p class="section-sub reveal">From rooftop meetup to global stage.</p>
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="tl-year">2019</div><h4>The first rooftop</h4><p>200 founders, one rooftop in SoMa, and a clear idea: better signal, fewer pitches.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">2021</div><h4>Going global</h4><p>NEXUS expands to Berlin and Singapore with simulcast keynotes across timezones.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">2023</div><h4>The AI year</h4><p>5,000 attendees and the first major foundation-model debate stage in the industry.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">2026</div><h4>NEXUS '26</h4><p>Our most ambitious edition yet — 8,500 attendees, 60 sessions, 42 countries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section>
+  <div class="container">
+    <h2 class="section-title reveal">The <span class="grad-text">core team</span></h2>
+    <p class="section-sub reveal">A small group obsessed with the details that don't show up on a stage.</p>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-avatar">EL</div><h4>Eva Lindgren</h4><div class="role">Founder & CEO</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
+      <div class="team-card reveal"><div class="team-avatar">JN</div><h4>Jordan Nakamura</h4><div class="role">Head of Programming</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
+      <div class="team-card reveal"><div class="team-avatar">PR</div><h4>Priya Raman</h4><div class="role">Experience Design</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
+      <div class="team-card reveal"><div class="team-avatar">DM</div><h4>Diego Moreno</h4><div class="role">Partnerships</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <h2 class="section-title reveal">What we <span class="grad-text">obsess</span> over</h2>
+    <p class="section-sub reveal">The craft beneath every NEXUS event.</p>
+    <div class="skills reveal">
+      <div class="skill"><div class="skill-head"><span>Programming & curation</span><span>98%</span></div><div class="bar"><span data-w="98"></span></div></div>
+      <div class="skill"><div class="skill-head"><span>Stage production</span><span>95%</span></div><div class="bar"><span data-w="95"></span></div></div>
+      <div class="skill"><div class="skill-head"><span>Attendee experience</span><span>93%</span></div><div class="bar"><span data-w="93"></span></div></div>
+      <div class="skill"><div class="skill-head"><span>Brand & design</span><span>90%</span></div><div class="bar"><span data-w="90"></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section>
+  <div class="container">
+    <h2 class="section-title reveal">Why <span class="grad-text">NEXUS</span></h2>
+    <p class="section-sub reveal">Four reasons people clear their calendars for us.</p>
+    <div class="why-grid">
+      <div class="why-card reveal"><i class="fa-solid fa-filter"></i><h4>No-fluff curation</h4><p>Every talk is vetted by working practitioners — not a content committee.</p></div>
+      <div class="why-card reveal"><i class="fa-solid fa-bolt"></i><h4>Built for builders</h4><p>Workshops outnumber keynotes. You leave with code, not slides.</p></div>
+      <div class="why-card reveal"><i class="fa-solid fa-users"></i><h4>The right room</h4><p>Carefully balanced attendee mix means the hallway track is as good as the stage.</p></div>
+      <div class="why-card reveal"><i class="fa-solid fa-heart"></i><h4>Hospitality first</h4><p>Sleep matters. Food matters. We treat attendees like the guests they are.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-num counter" data-target="8500">0</div><div class="stat-lbl">Attendees</div></div>
+      <div class="reveal"><div class="stat-num counter" data-target="240">0</div><div class="stat-lbl">Partner companies</div></div>
+      <div class="reveal"><div class="stat-num counter" data-target="98">0</div><div class="stat-lbl">NPS score</div></div>
+      <div class="reveal"><div class="stat-num counter" data-target="7">0</div><div class="stat-lbl">Editions</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <!-- <div class="logo" style="margin-bottom:16px"><span class="logo-dot"></span> NEXUS<span class="grad-text">26</span></div> -->
+         <a class="nav-logo" href="index.html">
+          <!-- LOGO IMAGE -->
+          <img 
+            src="./stackly_blue_color_logo.png" 
+            alt="CareFirst Logo"
+            class="logo-img">
+            </a>
+        <p>The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
+        <div class="socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
+      <div class="foot-col"><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="dashboard.html">Dashboard</a></div>
+      <div class="foot-col"><h4>Contact</h4><p><i class="fa-solid fa-location-dot"></i> Moscone Center, SF</p><p><i class="fa-solid fa-envelope"></i> hello@nexus26.com</p><p><i class="fa-solid fa-phone"></i> +1 (415) 555-0199</p></div>
+    </div>
+    <div class="foot-bot">© 2026 NEXUS Conference. Crafted for builders.</div>
+  </div>
+</footer>
+
+<button id="toTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+window.addEventListener('load',()=>setTimeout(()=>preloader.classList.add('done'),400));
+const nav=document.getElementById('nav'),toTop=document.getElementById('toTop'),sp=document.getElementById('scroll-progress');
+addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';nav.classList.toggle('scrolled',scrollY>40);toTop.classList.toggle('show',scrollY>500)});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const ham=document.getElementById('ham'),nl=document.getElementById('navLinks');ham.onclick=()=>nl.classList.toggle('open');
+const tb=document.getElementById('themeBtn');if(localStorage.getItem('theme')==='light'){document.body.classList.add('light');tb.innerHTML='<i class="fa-solid fa-sun"></i>'}
+tb.onclick=()=>{document.body.classList.toggle('light');const l=document.body.classList.contains('light');localStorage.setItem('theme',l?'light':'dark');tb.innerHTML=l?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'};
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;const t=+e.target.dataset.target,d=1600,s=performance.now();const tick=n=>{const p=Math.min(1,(n-s)/d);e.target.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
+document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('[data-w]').forEach(s=>s.style.width=s.dataset.w+'%')}),{threshold:.3});
+document.querySelectorAll('.skills').forEach(el=>sio.observe(el));
+</script>
+</body>
+</html>

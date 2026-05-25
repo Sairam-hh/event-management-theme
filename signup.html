@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sign up — NEXUS 2026</title>
+<meta name="description" content="Create your NEXUS 2026 account."/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#06070d;--surface:rgba(255,255,255,.06);--text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.12);--primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;--grad:linear-gradient(135deg,#7c5cff,#22d3ee 50%,#ff4f9d);--glow:0 0 40px rgba(124,92,255,.45)}
+body{font-family:'Sora',sans-serif;background:#06070d;color:var(--text);min-height:100vh;display:grid;place-items:center;overflow-x:hidden;position:relative;padding:40px 20px}
+h1,h2{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.floater{position:absolute;border-radius:18px;background:var(--grad);opacity:.15;animation:float 12s ease-in-out infinite}
+.f1{width:120px;height:120px;top:10%;left:8%;animation-delay:0s;border-radius:30px}
+.f2{width:80px;height:80px;top:70%;left:12%;animation-delay:-3s;border-radius:50%}
+.f3{width:100px;height:100px;top:20%;right:10%;animation-delay:-6s;border-radius:24px;transform:rotate(20deg)}
+.f4{width:60px;height:60px;bottom:15%;right:15%;animation-delay:-9s;border-radius:50%}
+.f5{width:140px;height:140px;bottom:30%;left:50%;animation-delay:-4s;border-radius:40px;opacity:.08}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,-30px) rotate(20deg)}}
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at center,black 30%,transparent 70%)}
+
+.back-link{position:fixed;top:24px;left:24px;color:var(--muted);font-size:.9rem;z-index:10;display:flex;align-items:center;gap:8px;transition:.3s}
+.back-link:hover{color:var(--text);transform:translateX(-4px)}
+
+.card{position:relative;z-index:2;width:100%;max-width:460px;background:rgba(11,13,24,.6);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:24px;padding:40px;animation:fadeUp .8s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;margin-bottom:24px;justify-content:center}
+.logo-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.card h1{font-size:1.7rem;margin-bottom:4px;text-align:center}
+.card .sub{color:var(--muted);text-align:center;margin-bottom:24px;font-size:.9rem}
+
+.field{position:relative;margin-bottom:14px}
+.field input{width:100%;padding:16px 16px 12px 44px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.3s}
+.field input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,92,255,.2);background:rgba(255,255,255,.06)}
+.field label{position:absolute;left:44px;top:14px;color:var(--muted);font-size:.92rem;pointer-events:none;transition:.25s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{top:-8px;left:14px;font-size:.72rem;color:var(--accent);background:#0b0d18;padding:0 6px}
+.field .icn{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);transition:.3s}
+.field input:focus~.icn{color:var(--accent)}
+.err{color:#ef4444;font-size:.74rem;margin-top:4px;display:block;min-height:1em;padding-left:4px}
+.ok{color:#22c55e;font-size:.74rem;margin-top:4px;display:block;padding-left:4px}
+
+/* Password strength */
+.strength{display:flex;gap:4px;margin-top:6px}
+.strength span{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px;transition:.3s}
+.strength.w1 span:nth-child(1){background:#ef4444}
+.strength.w2 span:nth-child(-n+2){background:#f59e0b}
+.strength.w3 span:nth-child(-n+3){background:#22d3ee}
+.strength.w4 span{background:#22c55e}
+.strength-lbl{font-size:.72rem;color:var(--muted);margin-top:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:.3s;width:100%;font-family:inherit;margin-top:8px}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--glow);position:relative;overflow:hidden}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(124,92,255,.7)}
+
+.foot{text-align:center;margin-top:20px;color:var(--muted);font-size:.9rem}
+.foot a{color:var(--accent);font-weight:600}
+
+/* Success popup */
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+.popup.show{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.popup-box{background:#0b0d18;border:1px solid var(--border);border-radius:20px;padding:40px;max-width:420px;text-align:center;animation:popIn .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.popup-box .check{width:70px;height:70px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin:0 auto 16px;color:#fff;font-size:2rem}
+.popup-box h3{margin-bottom:8px;font-family:'Space Grotesk',sans-serif}
+.popup-box p{color:var(--muted);margin-bottom:20px}
+
+@media(max-width:480px){.card{padding:30px 22px}}
+
+.logo-img{
+  width:110px;
+  height:42px;
+  object-fit:contain;
+  border-radius:10px;
+  background:#fff;
+  padding:5px;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+  
+  
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <div class="grid-bg"></div>
+  <div class="floater f1"></div><div class="floater f2"></div><div class="floater f3"></div>
+  <div class="floater f4"></div><div class="floater f5"></div>
+</div>
+
+<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to site</a>
+
+<div class="card">
+  <!-- <div class="logo"><span class="logo-dot"></span> NEXUS<span class="grad-text">26</span></div> -->
+  <a class="nav-logo" href="index.html">
+    <!-- LOGO IMAGE -->
+    <img 
+      src="./stackly_blue_color_logo.png" 
+      alt="CareFirst Logo"
+      class="logo-img">
+      </a>
+  <h1>Create your <span class="grad-text">account</span></h1>
+  <p class="sub">Two minutes. No credit card required.</p>
+
+  <form id="suForm" novalidate>
+    <div class="field"><input type="text" id="name" placeholder=" " required/><label>Full name</label><i class="fa-solid fa-user icn"></i><span class="err" id="e-name"></span></div>
+    <div class="field"><input type="email" id="em" placeholder=" " required/><label>Email address</label><i class="fa-solid fa-envelope icn"></i><span class="err" id="e-em"></span></div>
+    <div class="field"><input type="tel" id="ph" placeholder=" " required/><label>Phone number</label><i class="fa-solid fa-phone icn"></i><span class="err" id="e-ph"></span></div>
+    <div class="field">
+      <input type="password" id="pw" placeholder=" " required/><label>Password</label><i class="fa-solid fa-lock icn"></i>
+      <div class="strength" id="str"><span></span><span></span><span></span><span></span></div>
+      <div class="strength-lbl" id="strLbl">Use 8+ chars with letters, numbers & symbols</div>
+      <span class="err" id="e-pw"></span>
+    </div>
+    <div class="field"><input type="password" id="pw2" placeholder=" " required/><label>Confirm password</label><i class="fa-solid fa-shield icn"></i><span class="err" id="e-pw2"></span></div>
+
+    <button type="submit" class="btn btn-primary">Create account <i class="fa-solid fa-arrow-right"></i></button>
+  </form>
+
+  <div class="foot">Already have an account? <a href="login.html">Log in</a></div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <div class="check"><i class="fa-solid fa-check"></i></div>
+    <h3>Account created!</h3>
+    <p>Welcome to NEXUS. Taking you to your dashboard…</p>
+    <button class="btn btn-primary" onclick="location.href='dashboard.html'">Continue</button>
+  </div>
+</div>
+
+<script>
+const f=document.getElementById('suForm');
+const setErr=(id,m)=>document.getElementById('e-'+id).textContent=m||'';
+const pw=document.getElementById('pw'),str=document.getElementById('str'),lbl=document.getElementById('strLbl');
+
+function score(p){let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p)&&/[a-z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return s}
+pw.addEventListener('input',()=>{
+  const s=score(pw.value);str.className='strength w'+s;
+  lbl.textContent=['Use 8+ chars with letters, numbers & symbols','Weak — keep going','Fair — almost there','Good — one more touch','Strong password ✓'][s];
+  lbl.style.color=s>=3?'#22c55e':'var(--muted)';
+});
+
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('name').value.trim(),em=document.getElementById('em').value.trim(),
+        ph=document.getElementById('ph').value.trim(),p=pw.value,p2=document.getElementById('pw2').value;
+  const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,phRe=/^[+\d][\d\s\-()]{6,}$/;
+  let ok=true;
+  setErr('name',n.length>=2?'':(ok=false,'Enter your full name'));
+  setErr('em',!em?(ok=false,'Email is required'):!re.test(em)?(ok=false,'Enter a valid email'):'');
+  setErr('ph',!ph?(ok=false,'Phone is required'):!phRe.test(ph)?(ok=false,'Enter a valid phone number'):'');
+  setErr('pw',score(p)<3?(ok=false,'Choose a stronger password'):'');
+  setErr('pw2',p2!==p?(ok=false,'Passwords do not match'):!p2?(ok=false,'Confirm your password'):'');
+  if(ok){document.getElementById('popup').classList.add('show');setTimeout(()=>location.href='dashboard.html',1800)}
+});
+</script>
+</body>
+</html>
