@@ -3,108 +3,97 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Services — NEXUS 2026</title>
-<meta name="description" content="Full-service event production, sponsorships, and bespoke experiences from the NEXUS team."/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Event production, sponsorships, and bespoke experiences from the NEXUS team."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06070d;--bg-2:#0b0d18;--surface:rgba(255,255,255,.04);--text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.08);--primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;--grad:linear-gradient(135deg,#7c5cff,#22d3ee 50%,#ff4f9d);--glow:0 0 40px rgba(124,92,255,.45);--r:18px}
-html,body{scroll-behavior:smooth}
-body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-body.light{--bg:#f5f6fb;--bg-2:#fff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08)}
+:root{
+  --bg:#06070d;--bg-2:#0b0d18;--surface:rgba(255,255,255,.04);
+  --text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.08);
+  --primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;
+  --grad:linear-gradient(135deg,#7c5cff 0%,#22d3ee 50%,#ff4f9d 100%);
+  --glow:0 0 40px rgba(124,92,255,.45);--r:18px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;width:100%;max-width:100vw;position:relative}
+body.light{--bg:#f5f6fb;--bg-2:#ffffff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08)}
 h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
 .container{max-width:1240px;margin:0 auto;padding:0 24px}
-section{padding:90px 0;position:relative}
-.section-title{font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:14px}
+section{padding:100px 0;position:relative;max-width:100%;overflow:hidden}
+.section-title{font-size:clamp(2rem,4vw,3.2rem);text-align:center;margin-bottom:14px}
 .section-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 60px}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 #preloader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
-#preloader.done{opacity:0;visibility:hidden}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
 .loader-ring{width:64px;height:64px;border-radius:50%;border:3px solid transparent;border-top-color:var(--primary);border-right-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000}
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000;transition:width .1s}
+
+/* Nav (identical to index) */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s;backdrop-filter:blur(0)}
 .nav.scrolled{background:rgba(6,7,13,.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
 body.light .nav.scrolled{background:rgba(255,255,255,.7)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px}
-.logo-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
-.nav-links{display:flex;gap:36px;list-style:none}
-.nav-links a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.logo-img{width:110px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:5px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.nav-links-list{display:flex;gap:36px;list-style:none}
+.nav-links-list a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
+.nav-links-list a:hover,.nav-links-list a.active{color:var(--text)}
+.nav-links-list a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
+.nav-links-list a:hover::after,.nav-links-list a.active::after{width:100%}
 .nav-cta{display:flex;align-items:center;gap:14px}
 .theme-toggle{background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);cursor:pointer;transition:.3s}
 .theme-toggle:hover{transform:rotate(20deg);border-color:var(--primary)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s;text-decoration:none}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:var(--glow)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(124,92,255,.7)}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--primary)}
-.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:4px;flex-shrink:0}
+.nav-drawer{display:flex;align-items:center}
+.nav-close{display:none;position:absolute;top:20px;right:20px;background:var(--surface);border:1px solid var(--border);width:44px;height:44px;border-radius:50%;place-items:center;color:var(--text);cursor:pointer;font-size:1.2rem;transition:.3s;z-index:10;flex-shrink:0}
+.nav-close:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:rotate(90deg)}
+.nav-overlay{visibility:hidden;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;backdrop-filter:blur(4px);opacity:0;transition:opacity .3s,visibility .3s}
+.nav-overlay.open{visibility:visible;opacity:1}
+@media(max-width:900px){
+  .nav-drawer{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;align-items:flex-start;padding:80px 30px 40px;transition:.4s cubic-bezier(.4,0,.2,1);border-left:1px solid var(--border);overflow-y:auto;z-index:101}
+  .nav-drawer.open{right:0;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+  .nav-links-list{flex-direction:column;gap:24px}
+  .nav-links-list a{font-size:1.1rem}
+  .nav-close{display:grid}
+  .hamburger{display:block}
+}
 
-.page-hero{padding:160px 0 80px;text-align:center;position:relative;overflow:hidden}
-.page-hero::before{content:"";position:absolute;top:-150px;left:30%;width:500px;height:500px;background:var(--accent);filter:blur(120px);opacity:.25;border-radius:50%}
-.page-hero::after{content:"";position:absolute;top:-100px;right:20%;width:400px;height:400px;background:var(--pink);filter:blur(120px);opacity:.25;border-radius:50%}
-.page-hero h1{font-size:clamp(2.5rem,6vw,4.5rem);position:relative}
-.page-hero p{color:var(--muted);max-width:640px;margin:20px auto 0;font-size:1.1rem;position:relative}
+/* Page hero with video bg */
+.page-hero{min-height:70vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:160px 0 80px}
+.page-hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.35}
+.page-hero .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(135deg,#06070d,#0b0d18 60%,#1a0d2e)}
+.page-hero .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,7,13,.4) 0%,rgba(6,7,13,.85) 100%)}
+.page-hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at center,black 30%,transparent 70%);opacity:.4;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 12s ease-in-out infinite;pointer-events:none;z-index:1}
+.orb-1{width:min(480px,100vw);height:min(480px,100vw);background:var(--primary);top:-120px;left:-100px}
+.orb-2{width:min(380px,80vw);height:min(380px,80vw);background:var(--accent);bottom:-80px;right:-80px;animation-delay:-4s}
+.orb-3{width:min(300px,70vw);height:min(300px,70vw);background:var(--pink);top:40%;left:40%;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
+.hero-content{position:relative;z-index:3;text-align:center;max-width:920px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:999px;font-size:.85rem;color:var(--muted);margin-bottom:24px;backdrop-filter:blur(10px)}
+.hero-badge .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.page-hero h1{font-size:clamp(2.2rem,6vw,4.5rem);margin-bottom:20px}
+.page-hero p.lead{color:var(--muted);font-size:1.15rem;max-width:640px;margin:0 auto 32px}
 
+/* Reveal */
 .reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-/* Categories */
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:30px}
-.cat{padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:999px;text-align:center;font-size:.9rem;cursor:pointer;transition:.3s}
-.cat:hover,.cat.active{background:var(--grad);border-color:transparent;color:#fff;transform:translateY(-2px)}
-
-/* Service flip cards */
-.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;perspective:1200px}
-.flip{height:280px;position:relative;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
-.flip:hover{transform:rotateY(180deg)}
-.flip-face{position:absolute;inset:0;border-radius:var(--r);padding:30px;background:var(--surface);border:1px solid var(--border);backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.flip-back{transform:rotateY(180deg);background:var(--grad);border:none;color:#fff}
-.flip-face i{width:54px;height:54px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:1.3rem;margin-bottom:auto}
-.flip-back i{background:rgba(255,255,255,.2)}
-.flip h3{font-size:1.3rem;margin:18px 0 6px}
-.flip p{color:var(--muted);font-size:.92rem}
-.flip-back p{color:#fff}
-.flip-back .price{font-size:1.6rem;font-family:'Space Grotesk',sans-serif;font-weight:700;margin-top:auto}
-
-/* Pricing */
-.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.price-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:36px 30px;position:relative;transition:.4s}
-.price-card:hover{transform:translateY(-8px)}
-.price-card.popular{border:1px solid transparent;background:linear-gradient(var(--bg-2),var(--bg-2)) padding-box,var(--grad) border-box;box-shadow:0 30px 80px -30px rgba(124,92,255,.5)}
-.price-tag{position:absolute;top:-12px;right:24px;background:var(--grad);color:#fff;padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:600}
-.price-card h3{font-size:1.2rem;color:var(--muted)}
-.price-amt{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;margin:8px 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.price-amt small{font-size:1rem;color:var(--muted);-webkit-text-fill-color:var(--muted)}
-.price-list{list-style:none;margin:24px 0}
-.price-list li{padding:8px 0;color:var(--muted);display:flex;gap:10px;align-items:center}
-.price-list li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;color:#22c55e}
-
-/* FAQ */
-.faq{max-width:780px;margin:0 auto}
-.q{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:.3s}
-.q.open{border-color:var(--primary)}
-.q-h{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600}
-.q-h i{transition:.3s;color:var(--accent)}
-.q.open .q-h i{transform:rotate(180deg)}
-.q-b{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--muted);padding:0 24px}
-.q.open .q-b{max-height:300px;padding:0 24px 20px}
-
-/* Benefits */
-.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.bn{padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);text-align:center;transition:.4s}
-.bn:hover{transform:translateY(-4px);box-shadow:0 0 40px rgba(124,92,255,.3);border-color:var(--primary)}
-.bn i{font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px;display:block}
-
-/* CTA */
-.cta-band{background:linear-gradient(135deg,rgba(124,92,255,.15),rgba(34,211,238,.15));border:1px solid var(--border);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
-.cta-band h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:14px}
-.cta-band p{color:var(--muted);max-width:540px;margin:0 auto 24px}
+/* Generic card */
+.card-base{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px;transition:.4s;backdrop-filter:blur(10px)}
+.card-base:hover{transform:translateY(-8px);border-color:rgba(124,92,255,.4);box-shadow:0 20px 50px -15px rgba(124,92,255,.25)}
 
 /* Footer */
 footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 30px;margin-top:60px}
@@ -112,142 +101,185 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 .foot-col h4{font-size:1rem;margin-bottom:18px;text-transform:uppercase;letter-spacing:.1em}
 .foot-col p,.foot-col a{color:var(--muted);font-size:.92rem;display:block;margin-bottom:10px;transition:.3s}
 .foot-col a:hover{color:var(--text);transform:translateX(4px)}
-.socials{display:flex;gap:12px;margin-top:16px}
+.socials{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
 .socials a{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.3s;margin:0}
 .socials a:hover{background:var(--grad);color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:var(--glow);border-color:transparent}
 .foot-bot{border-top:1px solid var(--border);padding-top:24px;text-align:center;color:var(--muted);font-size:.88rem}
+
 #toTop{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;box-shadow:var(--glow);opacity:0;visibility:hidden;transition:.3s;z-index:99}
 #toTop.show{opacity:1;visibility:visible}
+#toTop:hover{transform:translateY(-4px)}
 
-@media (max-width:900px){.nav-links{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;padding:100px 30px;transition:.4s;border-left:1px solid var(--border)}.nav-links.open{right:0}.hamburger{display:block}.foot-grid{grid-template-columns:1fr 1fr}section{padding:60px 0}}
-@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
-
-.logo-img{
-  width:110px;
-  height:42px;
-  object-fit:contain;
-  border-radius:10px;
-  background:#fff;
-  padding:5px;
-  box-shadow:0 4px 12px rgba(0,0,0,.12);
-  
+@media(max-width:900px){
+  section{padding:70px 0}
+  .foot-grid{grid-template-columns:1fr 1fr}
 }
-</style>
-</head>
-<body>
+@media(max-width:600px){
+  .foot-grid{grid-template-columns:1fr}
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding:9px 14px;font-size:.82rem}
+}
 
+
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.svc-card{padding:34px;background:var(--surface);border:1px solid var(--border);border-radius:20px;transition:.4s;backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.svc-card::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s}
+.svc-card:hover{transform:translateY(-10px);border-color:rgba(124,92,255,.4);box-shadow:0 25px 60px -20px rgba(124,92,255,.35)}
+.svc-card:hover::before{opacity:.05}
+.svc-card>*{position:relative;z-index:1}
+.svc-icon{width:60px;height:60px;border-radius:16px;background:rgba(124,92,255,.12);color:var(--primary);display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px;transition:.4s}
+.svc-card:hover .svc-icon{transform:scale(1.1) rotate(-5deg)}
+.svc-card:nth-child(2) .svc-icon{background:rgba(34,211,238,.12);color:var(--accent)}
+.svc-card:nth-child(3) .svc-icon{background:rgba(255,79,157,.12);color:var(--pink)}
+.svc-card:nth-child(4) .svc-icon{background:rgba(34,197,94,.12);color:#22c55e}
+.svc-card:nth-child(5) .svc-icon{background:rgba(245,158,11,.12);color:#f59e0b}
+.svc-card ul{list-style:none;margin-top:14px}
+.svc-card ul li{color:var(--muted);padding:6px 0 6px 24px;position:relative;font-size:.92rem}
+.svc-card ul li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:0;top:6px;color:var(--accent);font-size:.85rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.price-card{padding:36px;background:var(--surface);border:1px solid var(--border);border-radius:22px;transition:.4s;position:relative;display:flex;flex-direction:column}
+.price-card:hover{transform:translateY(-8px);border-color:rgba(124,92,255,.4)}
+.price-card.featured{border-color:var(--primary);box-shadow:0 0 50px rgba(124,92,255,.25)}
+.price-card.featured::before{content:"Most popular";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;padding:6px 18px;border-radius:999px;font-size:.78rem;font-weight:600}
+.price-tier{font-size:.85rem;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);font-weight:600;margin-bottom:8px}
+.price-amount{font-family:'Space Grotesk';font-size:3rem;font-weight:700;margin:8px 0}
+.price-period{color:var(--muted);font-size:.9rem}
+.price-feats{list-style:none;margin:24px 0;flex:1}
+.price-feats li{padding:8px 0 8px 26px;position:relative;font-size:.93rem;color:var(--muted)}
+.price-feats li::before{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;left:0;top:8px;color:var(--accent)}
+.process-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;counter-reset:step}
+.process-step{padding:30px;background:var(--surface);border:1px solid var(--border);border-radius:18px;position:relative;counter-increment:step;transition:.4s}
+.process-step:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.4)}
+.process-step::before{content:"0" counter(step);position:absolute;top:-16px;right:20px;font-family:'Space Grotesk';font-size:2.4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;opacity:.7}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.3s}
+.faq-item.open{border-color:rgba(124,92,255,.4)}
+.faq-q{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1rem}
+.faq-q i{transition:.3s;color:var(--primary)}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:.4s;color:var(--muted);font-size:.95rem;line-height:1.7;padding:0 24px}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 22px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:30px;text-align:center}
+.stat-num{font-family:'Space Grotesk';font-size:3rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;margin-top:8px}
+.cta-banner{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--primary);filter:blur(120px);opacity:.12;top:-100px;right:-100px;pointer-events:none}
+.cta-banner>*{position:relative;z-index:1}
+.case-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.case-img{aspect-ratio:4/3;border-radius:20px;overflow:hidden}
+.case-img img{width:100%;height:100%;object-fit:cover}
+@media(max-width:900px){.case-grid{grid-template-columns:1fr}}
+
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1;background:#06070d}
+</style></head><body>
 <div id="preloader"><div class="loader-ring"></div></div>
 <div id="scroll-progress"></div>
-
+<div class="nav-overlay" id="navOverlay"></div>
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <a class="nav-logo" href="index.html">
-      <!-- LOGO IMAGE -->
-      <img 
-        src="./stackly_blue_color_logo.png" 
-        alt="CareFirst Logo"
-        class="logo-img">
-        </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
-      <li><a href="services.html" class="active">Services</a></li>
-      <li><a href="contact.html">Contact</a></li><li><a href="dashboard.html">Dashboard</a></li>
-    </ul>
+    <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+    <div class="nav-drawer" id="navLinks">
+      <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="">About</a></li><li><a href="services.html" class="active">Services</a></li><li><a href="contact.html" class="">Contact</a></li><li><a href="dashboard.html" class="">Dashboard</a></li></ul>
+    </div>
     <div class="nav-cta">
-      <button class="theme-toggle" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
       <a href="login.html" class="btn btn-ghost">Log in</a>
       <a href="signup.html" class="btn btn-primary">Get Pass</a>
-      <button class="hamburger" id="ham"><i class="fa-solid fa-bars"></i></button>
+      <button class="hamburger" id="ham" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 </nav>
-
 <header class="page-hero">
-  <div class="container">
-    <h1>Services that make<br/>your event <span class="grad-text">unforgettable</span></h1>
-    <p>End-to-end event production, sponsorship activations, and bespoke experiences for the world's most ambitious teams.</p>
+  <div class="hero-bg"></div>
+  <canvas class="hero-video" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="container hero-content">
+    <div class="hero-badge"><span class="dot"></span> Trusted by NVIDIA, Stripe, Linear & more</div>
+    <h1>Services that <span class='grad-text'>ship</span></h1>
+    <p class="lead">Five service lines, all built around the same craft we bring to NEXUS itself — substance over spectacle.</p>
   </div>
 </header>
-
 <section>
   <div class="container">
-    <div class="cats reveal">
-      <div class="cat active">All</div><div class="cat">Production</div><div class="cat">Sponsorship</div>
-      <div class="cat">Hospitality</div><div class="cat">Media</div>
-    </div>
+    <h2 class="section-title reveal">What we <span class="grad-text">do</span></h2>
+    <p class="section-sub reveal">Five service lines, all built around the same craft we bring to NEXUS itself.</p>
     <div class="svc-grid">
-      <div class="flip reveal"><div class="flip-face"><i class="fa-solid fa-microphone-lines"></i><div><h3>Stage production</h3><p>Lights, sound, AV. Broadcast-grade execution.</p></div></div><div class="flip-face flip-back"><i class="fa-solid fa-arrow-right"></i><div><h3>From $24K</h3><p>Full stage crew, equipment, and run-of-show.</p></div><div class="price">→ Book</div></div></div>
-      <div class="flip reveal"><div class="flip-face"><i class="fa-solid fa-handshake"></i><div><h3>Sponsorship activations</h3><p>Booth design, brand storytelling, lead capture.</p></div></div><div class="flip-face flip-back"><i class="fa-solid fa-arrow-right"></i><div><h3>From $12K</h3><p>Turnkey activations with design and staffing.</p></div><div class="price">→ Book</div></div></div>
-      <div class="flip reveal"><div class="flip-face"><i class="fa-solid fa-utensils"></i><div><h3>Hospitality</h3><p>Curated F&B, attendee gifting, after-hours.</p></div></div><div class="flip-face flip-back"><i class="fa-solid fa-arrow-right"></i><div><h3>From $8K</h3><p>Custom menus and unforgettable touches.</p></div><div class="price">→ Book</div></div></div>
-      <div class="flip reveal"><div class="flip-face"><i class="fa-solid fa-video"></i><div><h3>Live streaming</h3><p>Multi-camera, edited highlights, social cut-downs.</p></div></div><div class="flip-face flip-back"><i class="fa-solid fa-arrow-right"></i><div><h3>From $6K</h3><p>HD broadcast across web and social.</p></div><div class="price">→ Book</div></div></div>
-      <div class="flip reveal"><div class="flip-face"><i class="fa-solid fa-pen-ruler"></i><div><h3>Brand & design</h3><p>Identity, signage, motion graphics, swag.</p></div></div><div class="flip-face flip-back"><i class="fa-solid fa-arrow-right"></i><div><h3>From $9K</h3><p>End-to-end visual system for your event.</p></div><div class="price">→ Book</div></div></div>
-      <div class="flip reveal"><div class="flip-face"><i class="fa-solid fa-list-check"></i><div><h3>Full production</h3><p>We run the whole show. You take the credit.</p></div></div><div class="flip-face flip-back"><i class="fa-solid fa-arrow-right"></i><div><h3>Custom quote</h3><p>For 500+ person events, multi-day formats.</p></div><div class="price">→ Talk</div></div></div>
+      <div class="svc-card reveal"><div class="svc-icon"><i class="fa-solid fa-microphone-lines"></i></div><h3>Event Production</h3><p style="color:var(--muted);margin-top:10px">End-to-end conference production from speaker booking to broadcast.</p><ul><li>Stage design & build</li><li>Live broadcast crew</li><li>Speaker prep & rehearsal</li></ul></div>
+      <div class="svc-card reveal"><div class="svc-icon"><i class="fa-solid fa-handshake"></i></div><h3>Sponsorships</h3><p style="color:var(--muted);margin-top:10px">Curated brand placements that the room actually wants to see.</p><ul><li>Pavilion booths</li><li>Branded lounges</li><li>Track sponsorships</li></ul></div>
+      <div class="svc-card reveal"><div class="svc-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>Bespoke Experiences</h3><p style="color:var(--muted);margin-top:10px">Private dinners, off-sites, and founder retreats around NEXUS week.</p><ul><li>Invite-only dinners</li><li>Founder mastermind</li><li>Investor circles</li></ul></div>
+      <div class="svc-card reveal"><div class="svc-icon"><i class="fa-solid fa-video"></i></div><h3>Content & Media</h3><p style="color:var(--muted);margin-top:10px">Recordings, edits, and editorial that outlive the three days.</p><ul><li>4K broadcast capture</li><li>Edit & post-production</li><li>Distribution package</li></ul></div>
+      <div class="svc-card reveal"><div class="svc-icon"><i class="fa-solid fa-rocket"></i></div><h3>Startup Launchpad</h3><p style="color:var(--muted);margin-top:10px">A curated demo program built on top of NEXUS's audience.</p><ul><li>Cohort selection</li><li>Demo coaching</li><li>Investor matching</li></ul></div>
+      <div class="svc-card reveal"><div class="svc-icon"><i class="fa-solid fa-network-wired"></i></div><h3>Year-Round Network</h3><p style="color:var(--muted);margin-top:10px">A members-only community of NEXUS alumni in every major city.</p><ul><li>City chapters</li><li>Member directory</li><li>Quarterly retreats</li></ul></div>
     </div>
   </div>
 </section>
 
-<!-- Pricing -->
 <section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="container">
     <h2 class="section-title reveal">Conference <span class="grad-text">passes</span></h2>
-    <p class="section-sub reveal">Pick the level that fits — every pass includes full access to keynotes.</p>
-    <div class="pricing">
-      <div class="price-card reveal">
-        <h3>Standard</h3><div class="price-amt">$499<small>/pass</small></div>
-        <ul class="price-list"><li>All keynote sessions</li><li>Expo & sponsor hall</li><li>Lunch & coffee</li><li>Digital recordings</li></ul>
-        <button class="btn btn-ghost" style="width:100%">Get Standard</button>
-      </div>
-      <div class="price-card popular reveal">
-        <span class="price-tag">MOST POPULAR</span>
-        <h3>Pro</h3><div class="price-amt">$1,299<small>/pass</small></div>
-        <ul class="price-list"><li>Everything in Standard</li><li>Workshops & labs</li><li>Speaker meet & greets</li><li>After-hours events</li><li>Priority seating</li></ul>
-        <button class="btn btn-primary" style="width:100%">Get Pro</button>
-      </div>
-      <div class="price-card reveal">
-        <h3>Founder</h3><div class="price-amt">$2,999<small>/pass</small></div>
-        <ul class="price-list"><li>Everything in Pro</li><li>Founder dinner</li><li>Investor matchmaking</li><li>Concierge support</li><li>Lounge access</li></ul>
-        <button class="btn btn-ghost" style="width:100%">Get Founder</button>
-      </div>
+    <p class="section-sub reveal">Pick the level that fits how deep you want to go.</p>
+    <div class="pricing-grid">
+      <div class="price-card reveal"><div class="price-tier">Standard</div><div class="price-amount">$1,290</div><div class="price-period">3-day pass</div><ul class="price-feats"><li>All keynotes & breakouts</li><li>Sponsor expo access</li><li>Lunch all three days</li><li>Evening receptions</li></ul><a href="signup.html" class="btn btn-ghost" style="justify-content:center">Reserve</a></div>
+      <div class="price-card featured reveal"><div class="price-tier">Pro</div><div class="price-amount">$2,490</div><div class="price-period">3-day pass</div><ul class="price-feats"><li>Everything in Standard</li><li>Workshop access (all)</li><li>Speaker meetups</li><li>Recording library (1yr)</li><li>Member network year</li></ul><a href="signup.html" class="btn btn-primary" style="justify-content:center">Reserve Pro</a></div>
+      <div class="price-card reveal"><div class="price-tier">Founder</div><div class="price-amount">$4,990</div><div class="price-period">3-day pass</div><ul class="price-feats"><li>Everything in Pro</li><li>Investor speed dating</li><li>Founder mastermind</li><li>Private launch dinner</li><li>1:1 with editorial team</li></ul><a href="signup.html" class="btn btn-ghost" style="justify-content:center">Reserve</a></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
 <section>
   <div class="container">
-    <h2 class="section-title reveal">Common <span class="grad-text">questions</span></h2>
-    <p class="section-sub reveal">If you don't find it here, just ask.</p>
-    <div class="faq reveal">
-      <div class="q"><div class="q-h">Can I transfer my pass to a colleague?<i class="fa-solid fa-chevron-down"></i></div><div class="q-b"><p>Yes — passes can be transferred up to 7 days before the event at no charge through your dashboard.</p></div></div>
-      <div class="q"><div class="q-h">Do you offer team discounts?<i class="fa-solid fa-chevron-down"></i></div><div class="q-b"><p>Teams of 5+ get 15% off automatically at checkout. Teams of 10+ receive a dedicated account manager.</p></div></div>
-      <div class="q"><div class="q-h">Is there a virtual option?<i class="fa-solid fa-chevron-down"></i></div><div class="q-b"><p>Keynotes are streamed live. Workshops and hallway tracks are in-person only — by design.</p></div></div>
-      <div class="q"><div class="q-h">What's your refund policy?<i class="fa-solid fa-chevron-down"></i></div><div class="q-b"><p>Full refunds up to 30 days before the event. After that, you can transfer your pass for free.</p></div></div>
-      <div class="q"><div class="q-h">Are scholarships available?<i class="fa-solid fa-chevron-down"></i></div><div class="q-b"><p>We award 200 scholarships annually to students, indie builders, and underrepresented founders.</p></div></div>
+    <h2 class="section-title reveal">How we <span class="grad-text">work</span></h2>
+    <p class="section-sub reveal">A four-step process from intro call to opening night.</p>
+    <div class="process-flow">
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Discover</h4><p style="color:var(--muted);font-size:.92rem">30-min intro call to scope your goals, audience, and budget.</p></div>
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Design</h4><p style="color:var(--muted);font-size:.92rem">A two-week sprint to lock the format, content arc, and run-of-show.</p></div>
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Deliver</h4><p style="color:var(--muted);font-size:.92rem">Our production team runs the event end-to-end. You show up and shine.</p></div>
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Distribute</h4><p style="color:var(--muted);font-size:.92rem">Edits, clips, and metrics within 14 days of close.</p></div>
     </div>
   </div>
 </section>
 
-<!-- Benefits -->
 <section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="container">
-    <h2 class="section-title reveal">Why attendees keep <span class="grad-text">coming back</span></h2>
-    <p class="section-sub reveal"></p>
-    <div class="benefits-grid">
-      <div class="bn reveal"><i class="fa-solid fa-award"></i><h4>World-class lineup</h4><p>120+ speakers, hand-picked.</p></div>
-      <div class="bn reveal"><i class="fa-solid fa-network-wired"></i><h4>The right people</h4><p>Operators, founders, engineers.</p></div>
-      <div class="bn reveal"><i class="fa-solid fa-graduation-cap"></i><h4>Hands-on workshops</h4><p>Leave with skills, not slides.</p></div>
-      <div class="bn reveal"><i class="fa-solid fa-mug-hot"></i><h4>Best-in-class hospitality</h4><p>Food, sleep, vibes.</p></div>
+    <div class="case-grid">
+      <div class="case-img reveal"><img src="https://images.unsplash.com/photo-1559223607-a43c990c692c?w=900&q=80&fit=crop" alt="Case study"></div>
+      <div class="reveal">
+        <span class="hero-badge" style="margin-bottom:16px"><i class="fa-solid fa-trophy"></i> Case Study</span>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:14px">How a Series B fintech sold out their <span class="grad-text">first user conference</span></h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:20px">We took a 60-person internal off-site and turned it into a 1,400-attendee customer summit in 9 months. 96% NPS. 38% pipeline lift in the following quarter.</p>
+        <div class="stats-row" style="text-align:left;grid-template-columns:repeat(3,1fr);gap:20px">
+          <div><div class="stat-num">1.4k</div><div class="stat-lbl">Attendees</div></div>
+          <div><div class="stat-num">96%</div><div class="stat-lbl">NPS</div></div>
+          <div><div class="stat-num">38%</div><div class="stat-lbl">Pipeline lift</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
 <section>
   <div class="container">
-    <div class="cta-band reveal">
-      <h2>Ready to lock in your seat?</h2>
-      <p>Early-bird pricing ends January 31. Don't sleep on it.</p>
-      <a href="signup.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Get your pass</a>
+    <h2 class="section-title reveal">Frequently <span class="grad-text">asked</span></h2>
+    <p class="section-sub reveal">Everything you need to know before locking in.</p>
+    <div class="faq-list reveal">
+      <div class="faq-item"><div class="faq-q">Do passes include hotel?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">No — we partner with three nearby hotels offering attendee rates. Codes shipped after purchase.</div></div>
+      <div class="faq-item"><div class="faq-q">Can I get a refund?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Full refund 60+ days out. 50% refund 30–60 days out. Transfer to another attendee anytime.</div></div>
+      <div class="faq-item"><div class="faq-q">Is there a virtual option?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Yes — Pro passes include 12 months of streaming access to every recorded session.</div></div>
+      <div class="faq-item"><div class="faq-q">How does the Launchpad work?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Open applications close December 15. Forty startups selected by an editorial committee of operators and investors.</div></div>
+      <div class="faq-item"><div class="faq-q">Do you offer student tickets?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Yes — we run a 200-seat scholarship program funded by sponsors. Apply by January 30.</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2 class="section-title" style="margin-bottom:8px">Building something we should <span class="grad-text">power</span>?</h2>
+      <p style="color:var(--muted);margin-bottom:24px">Tell us what you're producing. We'll get back inside two business days.</p>
+      <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Start a conversation</a>
     </div>
   </div>
 </section>
@@ -256,16 +288,15 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col">
-        <!-- <div class="logo" style="margin-bottom:16px"><span class="logo-dot"></span> NEXUS<span class="grad-text">26</span></div> -->
-         <a class="nav-logo" href="index.html">
-            <!-- LOGO IMAGE -->
-            <img 
-            src="./stackly_blue_color_logo.png" 
-            alt="CareFirst Logo"
-            class="logo-img">
-            </a>
-        <p>The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
-        <div class="socials"><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a></div>
+        <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+        <p style="margin-top:14px">The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
       </div>
       <div class="foot-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
       <div class="foot-col"><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="dashboard.html">Dashboard</a></div>
@@ -274,28 +305,55 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
     <div class="foot-bot">© 2026 NEXUS Conference. Crafted for builders.</div>
   </div>
 </footer>
-
-<button id="toTop"><i class="fa-solid fa-arrow-up"></i></button>
-
+<button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 <script>
-window.addEventListener('load',()=>setTimeout(()=>preloader.classList.add('done'),400));
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('done'),400)});
 const nav=document.getElementById('nav'),toTop=document.getElementById('toTop'),sp=document.getElementById('scroll-progress');
-addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';nav.classList.toggle('scrolled',scrollY>40);toTop.classList.toggle('show',scrollY>500)});
+window.addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';nav.classList.toggle('scrolled',scrollY>40);toTop.classList.toggle('show',scrollY>500)});
 toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-const ham=document.getElementById('ham'),nl=document.getElementById('navLinks');ham.onclick=()=>nl.classList.toggle('open');
-const tb=document.getElementById('themeBtn');if(localStorage.getItem('theme')==='light'){document.body.classList.add('light');tb.innerHTML='<i class="fa-solid fa-sun"></i>'}
+const ham=document.getElementById('ham'),nl=document.getElementById('navLinks'),navClose=document.getElementById('navClose'),navOverlay=document.getElementById('navOverlay');
+function openNav(){nl.classList.add('open');navOverlay.classList.add('open');ham.innerHTML='<i class="fa-solid fa-xmark"></i>';document.body.style.overflow='hidden'}
+function closeNav(){nl.classList.remove('open');navOverlay.classList.remove('open');ham.innerHTML='<i class="fa-solid fa-bars"></i>';document.body.style.overflow=''}
+ham.onclick=()=>nl.classList.contains('open')?closeNav():openNav();
+navClose.onclick=closeNav;navOverlay.onclick=closeNav;
+nl.querySelectorAll('a').forEach(a=>a.onclick=closeNav);
+const tb=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme');
+if(saved==='light'){document.body.classList.add('light');tb.innerHTML='<i class="fa-solid fa-sun"></i>'}
 tb.onclick=()=>{document.body.classList.toggle('light');const l=document.body.classList.contains('light');localStorage.setItem('theme',l?'light':'dark');tb.innerHTML=l?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'};
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-// FAQ accordion
-document.querySelectorAll('.q-h').forEach(h=>h.onclick=()=>{
-  const q=h.parentElement,wasOpen=q.classList.contains('open');
-  document.querySelectorAll('.q').forEach(x=>x.classList.remove('open'));
-  if(!wasOpen)q.classList.add('open');
-});
-// Category filter
-document.querySelectorAll('.cat').forEach(c=>c.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));c.classList.add('active')});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;const t=+e.target.dataset.target,d=1600,s=performance.now();const tick=n=>{const p=Math.min(1,(n-s)/d);e.target.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
+document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
 </script>
-</body>
-</html>
+<script>document.querySelectorAll('.faq-item').forEach(it=>it.querySelector('.faq-q').addEventListener('click',()=>it.classList.toggle('open')));</script>
+<script>
+/* Hero animation — live event production: city skyline, sweeping spotlights, audio EQ */
+(function(){
+  const c=document.getElementById('heroCanvas');if(!c)return;
+  const ctx=c.getContext('2d');let W,H,dpr;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,2);const r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);build();}
+  let builds=[];
+  function build(){builds=[];let x=0;while(x<W*1.5){const w=22+Math.random()*70;const h=90+Math.random()*Math.min(280,H*.5);builds.push({x,w,h,win:Math.random()>.25,seed:Math.random()*999});x+=w+5;}}
+  resize();addEventListener('resize',resize);
+  const lights=[{x:.18,a:0,sp:.004,hue:'124,92,255'},{x:.5,a:.7,sp:-.003,hue:'34,211,238'},{x:.82,a:1.4,sp:.005,hue:'255,79,157'}];
+  const bars=48;const phases=Array.from({length:bars},()=>Math.random()*6.283);
+  let t=0;
+  function loop(){
+    t++;
+    const sk=ctx.createLinearGradient(0,0,0,H);sk.addColorStop(0,'#0a0a1a');sk.addColorStop(.55,'#1a0d2e');sk.addColorStop(1,'#06070d');ctx.fillStyle=sk;ctx.fillRect(0,0,W,H);
+    for(let i=0;i<70;i++){const sx=(i*97.3)%W,sy=(i*53.7)%(H*.55);const tw=.3+Math.sin(t*.05+i)*.5;ctx.fillStyle='rgba(255,255,255,'+tw*.55+')';ctx.fillRect(sx,sy,1,1);}
+    const baseY=H*.82;
+    for(const L of lights){L.a+=L.sp;const bx=L.x*W,by=baseY;const ang=Math.sin(L.a)*.55;ctx.save();ctx.translate(bx,by);ctx.rotate(ang);const g=ctx.createLinearGradient(0,0,0,-H);g.addColorStop(0,'rgba('+L.hue+',.55)');g.addColorStop(1,'rgba('+L.hue+',0)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(4,0);ctx.lineTo(110,-H);ctx.lineTo(-110,-H);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle='rgba('+L.hue+',.9)';ctx.beginPath();ctx.arc(bx,by,4,0,6.283);ctx.fill();}
+    const off=(t*.35)%(W);
+    for(const b of builds){const bx=b.x-off;if(bx>W+10||bx+b.w<-10)continue;ctx.fillStyle='#04050b';ctx.fillRect(bx,baseY-b.h,b.w,b.h+H);
+      if(b.win){for(let yy=baseY-b.h+8;yy<baseY-6;yy+=10)for(let xx=bx+4;xx<bx+b.w-4;xx+=8){const on=((xx*7+yy*3+b.seed+Math.floor(t/40))%19)<4;if(on){ctx.fillStyle='rgba(255,200,120,.75)';ctx.fillRect(xx,yy,3,4);}else{ctx.fillStyle='rgba(255,255,255,.04)';ctx.fillRect(xx,yy,3,4);}}}
+    }
+    const bw=W/bars;
+    for(let i=0;i<bars;i++){phases[i]+=.05+(i%5)*.005;const v=(Math.sin(phases[i])*.5+.5)*.75+Math.sin(t*.02+i)*.1;const bh=Math.max(6,v*Math.min(160,H*.28));const xx=i*bw;const g=ctx.createLinearGradient(0,H,0,H-bh);g.addColorStop(0,'rgba(124,92,255,.95)');g.addColorStop(.5,'rgba(34,211,238,.95)');g.addColorStop(1,'rgba(255,79,157,.95)');ctx.fillStyle=g;ctx.fillRect(xx+1.5,H-bh,bw-3,bh);ctx.fillStyle='rgba(255,255,255,.4)';ctx.fillRect(xx+1.5,H-bh,bw-3,2);}
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script>
+</body></html>

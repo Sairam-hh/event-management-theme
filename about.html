@@ -3,110 +3,97 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>About — NEXUS 2026</title>
-<meta name="description" content="The story, mission, and team behind NEXUS, the premier global tech conference."/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="The story, mission, and team behind NEXUS — the premier global tech conference."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06070d;--bg-2:#0b0d18;--surface:rgba(255,255,255,.04);--text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.08);--primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;--grad:linear-gradient(135deg,#7c5cff,#22d3ee 50%,#ff4f9d);--glow:0 0 40px rgba(124,92,255,.45);--r:18px}
-html,body{scroll-behavior:smooth}
-body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
-body.light{--bg:#f5f6fb;--bg-2:#fff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08)}
+:root{
+  --bg:#06070d;--bg-2:#0b0d18;--surface:rgba(255,255,255,.04);
+  --text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.08);
+  --primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;
+  --grad:linear-gradient(135deg,#7c5cff 0%,#22d3ee 50%,#ff4f9d 100%);
+  --glow:0 0 40px rgba(124,92,255,.45);--r:18px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;width:100%;max-width:100vw;position:relative}
+body.light{--bg:#f5f6fb;--bg-2:#ffffff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08)}
 h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
 .container{max-width:1240px;margin:0 auto;padding:0 24px}
-section{padding:90px 0;position:relative}
-.section-title{font-size:clamp(2rem,4vw,3rem);text-align:center;margin-bottom:14px}
+section{padding:100px 0;position:relative;max-width:100%;overflow:hidden}
+.section-title{font-size:clamp(2rem,4vw,3.2rem);text-align:center;margin-bottom:14px}
 .section-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 60px}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 #preloader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
-#preloader.done{opacity:0;visibility:hidden}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
 .loader-ring{width:64px;height:64px;border-radius:50%;border:3px solid transparent;border-top-color:var(--primary);border-right-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000;transition:width .1s}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s}
+/* Nav (identical to index) */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s;backdrop-filter:blur(0)}
 .nav.scrolled{background:rgba(6,7,13,.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
 body.light .nav.scrolled{background:rgba(255,255,255,.7)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px}
-.logo-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
-.nav-links{display:flex;gap:36px;list-style:none}
-.nav-links a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.logo-img{width:110px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:5px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.nav-links-list{display:flex;gap:36px;list-style:none}
+.nav-links-list a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
+.nav-links-list a:hover,.nav-links-list a.active{color:var(--text)}
+.nav-links-list a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
+.nav-links-list a:hover::after,.nav-links-list a.active::after{width:100%}
 .nav-cta{display:flex;align-items:center;gap:14px}
 .theme-toggle{background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);cursor:pointer;transition:.3s}
 .theme-toggle:hover{transform:rotate(20deg);border-color:var(--primary)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s;text-decoration:none}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:var(--glow)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(124,92,255,.7)}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--primary)}
-.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:4px;flex-shrink:0}
+.nav-drawer{display:flex;align-items:center}
+.nav-close{display:none;position:absolute;top:20px;right:20px;background:var(--surface);border:1px solid var(--border);width:44px;height:44px;border-radius:50%;place-items:center;color:var(--text);cursor:pointer;font-size:1.2rem;transition:.3s;z-index:10;flex-shrink:0}
+.nav-close:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:rotate(90deg)}
+.nav-overlay{visibility:hidden;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;backdrop-filter:blur(4px);opacity:0;transition:opacity .3s,visibility .3s}
+.nav-overlay.open{visibility:visible;opacity:1}
+@media(max-width:900px){
+  .nav-drawer{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;align-items:flex-start;padding:80px 30px 40px;transition:.4s cubic-bezier(.4,0,.2,1);border-left:1px solid var(--border);overflow-y:auto;z-index:101}
+  .nav-drawer.open{right:0;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+  .nav-links-list{flex-direction:column;gap:24px}
+  .nav-links-list a{font-size:1.1rem}
+  .nav-close{display:grid}
+  .hamburger{display:block}
+}
 
-.page-hero{padding:160px 0 80px;text-align:center;position:relative;overflow:hidden}
-.page-hero::before{content:"";position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:var(--primary);filter:blur(120px);opacity:.3;border-radius:50%}
-.page-hero h1{font-size:clamp(2.5rem,6vw,4.5rem);position:relative}
-.page-hero p{color:var(--muted);max-width:640px;margin:20px auto 0;font-size:1.1rem;position:relative}
+/* Page hero with video bg */
+.page-hero{min-height:70vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:160px 0 80px}
+.page-hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.35}
+.page-hero .hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(135deg,#06070d,#0b0d18 60%,#1a0d2e)}
+.page-hero .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,7,13,.4) 0%,rgba(6,7,13,.85) 100%)}
+.page-hero .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at center,black 30%,transparent 70%);opacity:.4;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 12s ease-in-out infinite;pointer-events:none;z-index:1}
+.orb-1{width:min(480px,100vw);height:min(480px,100vw);background:var(--primary);top:-120px;left:-100px}
+.orb-2{width:min(380px,80vw);height:min(380px,80vw);background:var(--accent);bottom:-80px;right:-80px;animation-delay:-4s}
+.orb-3{width:min(300px,70vw);height:min(300px,70vw);background:var(--pink);top:40%;left:40%;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
+.hero-content{position:relative;z-index:3;text-align:center;max-width:920px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:999px;font-size:.85rem;color:var(--muted);margin-bottom:24px;backdrop-filter:blur(10px)}
+.hero-badge .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.page-hero h1{font-size:clamp(2.2rem,6vw,4.5rem);margin-bottom:20px}
+.page-hero p.lead{color:var(--muted);font-size:1.15rem;max-width:640px;margin:0 auto 32px}
 
+/* Reveal */
 .reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
-/* Vision / Mission */
-.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.vm-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:36px;position:relative;overflow:hidden;transition:.4s}
-.vm-card:hover{transform:translateY(-6px);border-color:var(--primary)}
-.vm-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--grad)}
-.vm-card i{font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px;display:block}
-.vm-card h3{font-size:1.6rem;margin-bottom:10px}
-.vm-card p{color:var(--muted)}
-
-/* Timeline */
-.timeline{position:relative;max-width:760px;margin:0 auto;padding-left:30px}
-.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--grad)}
-.tl-item{position:relative;padding-bottom:40px}
-.tl-item::before{content:"";position:absolute;left:-28px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--bg)}
-.tl-year{font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;font-size:1.4rem}
-.tl-item h4{margin:4px 0 6px;font-size:1.1rem}
-.tl-item p{color:var(--muted);font-size:.95rem}
-
-/* Team */
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.team-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;text-align:center;transition:.4s;position:relative;overflow:hidden}
-.team-card::after{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s;z-index:0}
-.team-card:hover{transform:translateY(-8px) scale(1.02);border-color:transparent}
-.team-card:hover::after{opacity:.08}
-.team-card > *{position:relative;z-index:1}
-.team-avatar{width:96px;height:96px;border-radius:50%;background:var(--grad);margin:0 auto 16px;display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:700}
-.team-card h4{margin-bottom:4px}
-.team-card .role{color:var(--muted);font-size:.88rem;margin-bottom:14px}
-.team-social{display:flex;gap:10px;justify-content:center}
-.team-social a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;color:var(--muted);transition:.3s;font-size:.85rem}
-.team-social a:hover{background:var(--grad);color:#fff}
-
-/* Skills */
-.skills{max-width:680px;margin:0 auto}
-.skill{margin-bottom:22px}
-.skill-head{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600;font-size:.95rem}
-.bar{height:8px;background:var(--surface);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
-.bar > span{display:block;height:100%;background:var(--grad);width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1);border-radius:999px}
-
-/* Why us */
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.why-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:.4s}
-.why-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 60px -20px rgba(34,211,238,.3)}
-.why-card i{width:48px;height:48px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;margin-bottom:14px;font-size:1.1rem}
-.why-card h4{margin-bottom:8px}
-.why-card p{color:var(--muted);font-size:.92rem}
-
-/* Stats */
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;text-align:center}
-.stat-num{font-family:'Space Grotesk',sans-serif;font-size:3rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat-lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;margin-top:8px}
-.stats{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+/* Generic card */
+.card-base{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px;transition:.4s;backdrop-filter:blur(10px)}
+.card-base:hover{transform:translateY(-8px);border-color:rgba(124,92,255,.4);box-shadow:0 20px 50px -15px rgba(124,92,255,.25)}
 
 /* Footer */
 footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 30px;margin-top:60px}
@@ -114,148 +101,187 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 .foot-col h4{font-size:1rem;margin-bottom:18px;text-transform:uppercase;letter-spacing:.1em}
 .foot-col p,.foot-col a{color:var(--muted);font-size:.92rem;display:block;margin-bottom:10px;transition:.3s}
 .foot-col a:hover{color:var(--text);transform:translateX(4px)}
-.socials{display:flex;gap:12px;margin-top:16px}
+.socials{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
 .socials a{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.3s;margin:0}
 .socials a:hover{background:var(--grad);color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:var(--glow);border-color:transparent}
 .foot-bot{border-top:1px solid var(--border);padding-top:24px;text-align:center;color:var(--muted);font-size:.88rem}
 
 #toTop{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;box-shadow:var(--glow);opacity:0;visibility:hidden;transition:.3s;z-index:99}
 #toTop.show{opacity:1;visibility:visible}
+#toTop:hover{transform:translateY(-4px)}
 
-@media (max-width:900px){.nav-links{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;padding:100px 30px;transition:.4s;border-left:1px solid var(--border)}.nav-links.open{right:0}.hamburger{display:block}.vm-grid{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}section{padding:60px 0}}
-@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
-
-.logo-img{
-  width:110px;
-  height:42px;
-  object-fit:contain;
-  border-radius:10px;
-  background:#fff;
-  padding:5px;
-  box-shadow:0 4px 12px rgba(0,0,0,.12);
-  
+@media(max-width:900px){
+  section{padding:70px 0}
+  .foot-grid{grid-template-columns:1fr 1fr}
 }
-</style>
-</head>
-<body>
+@media(max-width:600px){
+  .foot-grid{grid-template-columns:1fr}
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding:9px 14px;font-size:.82rem}
+}
 
+
+.story-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.story-img{aspect-ratio:4/3;border-radius:24px;overflow:hidden;position:relative}
+.story-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.story-img:hover img{transform:scale(1.04)}
+.story-img::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(34,211,238,.1));pointer-events:none}
+.vm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.vm-card{padding:34px;background:var(--surface);border:1px solid var(--border);border-radius:20px;transition:.4s;backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.vm-card::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s}
+.vm-card:hover{transform:translateY(-8px);border-color:rgba(124,92,255,.4);box-shadow:0 20px 50px -15px rgba(124,92,255,.3)}
+.vm-card:hover::before{opacity:.04}
+.vm-card>*{position:relative;z-index:1}
+.vm-icon{width:60px;height:60px;border-radius:16px;background:rgba(124,92,255,.12);color:var(--primary);display:grid;place-items:center;font-size:1.6rem;margin-bottom:18px}
+.vm-card:nth-child(2) .vm-icon{background:rgba(34,211,238,.12);color:var(--accent)}
+.vm-card:nth-child(3) .vm-icon{background:rgba(255,79,157,.12);color:var(--pink)}
+.timeline{position:relative;max-width:780px;margin:0 auto;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--grad)}
+.tl-item{position:relative;padding-bottom:40px}
+.tl-item::before{content:"";position:absolute;left:-26px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(124,92,255,.6)}
+.tl-year{color:var(--accent);font-weight:600;font-family:'Space Grotesk';letter-spacing:.08em}
+.tl-title{font-size:1.15rem;font-weight:600;margin:4px 0 6px}
+.tl-desc{color:var(--muted);font-size:.95rem}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}
+.team-card{text-align:center;padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:20px;transition:.4s}
+.team-card:hover{transform:translateY(-8px);border-color:rgba(124,92,255,.4)}
+.team-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 14px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.6rem;font-family:'Space Grotesk';box-shadow:0 0 30px rgba(124,92,255,.3)}
+.team-name{font-weight:600;margin-bottom:4px}
+.team-role{color:var(--muted);font-size:.88rem}
+.team-socials{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.team-socials a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.04);color:var(--muted);display:grid;place-items:center;font-size:.85rem;transition:.3s}
+.team-socials a:hover{background:var(--grad);color:#fff}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:step}
+.process-step{padding:30px;background:var(--surface);border:1px solid var(--border);border-radius:18px;position:relative;counter-increment:step;transition:.4s}
+.process-step:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.4)}
+.process-step::before{content:"0" counter(step);position:absolute;top:-18px;right:20px;font-family:'Space Grotesk';font-size:2.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;opacity:.7}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:30px;text-align:center}
+.stat-num{font-family:'Space Grotesk';font-size:3rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;margin-top:8px}
+.cta-banner{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--primary);filter:blur(120px);opacity:.12;top:-100px;right:-100px;pointer-events:none}
+.cta-banner>*{position:relative;z-index:1}
+@media(max-width:900px){.story-grid{grid-template-columns:1fr}}
+
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:1;background:#06070d}
+</style></head><body>
 <div id="preloader"><div class="loader-ring"></div></div>
 <div id="scroll-progress"></div>
-
+<div class="nav-overlay" id="navOverlay"></div>
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <a class="nav-logo" href="index.html">
-    <!-- LOGO IMAGE -->
-    <img 
-      src="./stackly_blue_color_logo.png" 
-      alt="CareFirst Logo"
-      class="logo-img">
-      </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html" class="active">About</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="dashboard.html">Dashboard</a></li>
-    </ul>
+    <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+    <div class="nav-drawer" id="navLinks">
+      <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="active">About</a></li><li><a href="services.html" class="">Services</a></li><li><a href="contact.html" class="">Contact</a></li><li><a href="dashboard.html" class="">Dashboard</a></li></ul>
+    </div>
     <div class="nav-cta">
-      <button class="theme-toggle" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
       <a href="login.html" class="btn btn-ghost">Log in</a>
       <a href="signup.html" class="btn btn-primary">Get Pass</a>
-      <button class="hamburger" id="ham"><i class="fa-solid fa-bars"></i></button>
+      <button class="hamburger" id="ham" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 </nav>
-
 <header class="page-hero">
-  <div class="container">
-    <h1>We build the rooms <br/>where <span class="grad-text">the future</span> happens</h1>
-    <p>NEXUS started as a 200-person rooftop gathering in 2019. Today it's the conference our industry doesn't want to miss.</p>
+  <div class="hero-bg"></div>
+  <canvas class="hero-video" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="container hero-content">
+    <div class="hero-badge"><span class="dot"></span> Est. 2019 · 30,000+ alumni</div>
+    <h1>About <span class='grad-text'>NEXUS</span></h1>
+    <p class="lead">Six years building the most carefully curated tech conference on the planet — for the people shaping what comes next.</p>
   </div>
 </header>
-
-<!-- Vision / Mission -->
 <section>
   <div class="container">
-    <div class="vm-grid">
-      <div class="vm-card reveal">
-        <i class="fa-solid fa-eye"></i>
-        <h3>Our vision</h3>
-        <p>A world where the people building tomorrow's technology have one shared space to think, debate, and ship together — without the noise.</p>
+    <div class="story-grid">
+      <div class="story-img reveal">
+        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&q=80&fit=crop" alt="Team collaboration" loading="lazy">
       </div>
-      <div class="vm-card reveal">
-        <i class="fa-solid fa-bullseye"></i>
-        <h3>Our mission</h3>
-        <p>Curate the most rigorous, generous, and inspiring tech conference on the planet — and keep raising the bar every single year.</p>
+      <div class="reveal">
+        <span class="hero-badge" style="margin-bottom:16px"><i class="fa-solid fa-book"></i> Our Story</span>
+        <h2 style="font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:18px">Built by engineers,<br/>for the people <span class="grad-text">shaping what's next</span></h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:14px">NEXUS started in 2019 as a tiny meetup of 80 engineers in a SoMa loft. Six years and 30,000+ alumni later, we run the most carefully programmed tech conference on the planet.</p>
+        <p style="color:var(--muted);line-height:1.8">No fluff. No filler talks. Every minute on the schedule is earned — by the depth of the speaker, the rigor of the demo, or the quality of the room.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Timeline -->
 <section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <h2 class="section-title reveal">Vision & <span class="grad-text">mission</span></h2>
+    <p class="section-sub reveal">Why we exist, and what we're building toward.</p>
+    <div class="vm-grid">
+      <div class="vm-card reveal"><div class="vm-icon"><i class="fa-solid fa-eye"></i></div><h3>Vision</h3><p style="color:var(--muted);margin-top:10px">A world where every breakthrough idea has a stage and every builder has a room of peers who can challenge it.</p></div>
+      <div class="vm-card reveal"><div class="vm-icon"><i class="fa-solid fa-bullseye"></i></div><h3>Mission</h3><p style="color:var(--muted);margin-top:10px">Program three days a year so dense with signal that attendees leave with a new mental model, a new collaborator, or both.</p></div>
+      <div class="vm-card reveal"><div class="vm-icon"><i class="fa-solid fa-heart"></i></div><h3>Values</h3><p style="color:var(--muted);margin-top:10px">Substance over spectacle. Curiosity over certainty. The work of building over the theater of talking about building.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="container">
     <h2 class="section-title reveal">Our <span class="grad-text">journey</span></h2>
-    <p class="section-sub reveal">From rooftop meetup to global stage.</p>
-    <div class="timeline">
-      <div class="tl-item reveal"><div class="tl-year">2019</div><h4>The first rooftop</h4><p>200 founders, one rooftop in SoMa, and a clear idea: better signal, fewer pitches.</p></div>
-      <div class="tl-item reveal"><div class="tl-year">2021</div><h4>Going global</h4><p>NEXUS expands to Berlin and Singapore with simulcast keynotes across timezones.</p></div>
-      <div class="tl-item reveal"><div class="tl-year">2023</div><h4>The AI year</h4><p>5,000 attendees and the first major foundation-model debate stage in the industry.</p></div>
-      <div class="tl-item reveal"><div class="tl-year">2026</div><h4>NEXUS '26</h4><p>Our most ambitious edition yet — 8,500 attendees, 60 sessions, 42 countries.</p></div>
+    <p class="section-sub reveal">Six years, one obsession: signal over noise.</p>
+    <div class="timeline reveal">
+      <div class="tl-item"><div class="tl-year">2019</div><div class="tl-title">The first 80</div><div class="tl-desc">A loft, four kegs, and the first NEXUS — 80 engineers, one stage, one day.</div></div>
+      <div class="tl-item"><div class="tl-year">2021</div><div class="tl-title">Going hybrid</div><div class="tl-desc">Pandemic-forced pivot — 12,000 remote attendees discover the recordings program.</div></div>
+      <div class="tl-item"><div class="tl-year">2023</div><div class="tl-title">Moscone era</div><div class="tl-desc">5,400 attendees, 80 speakers, our first multi-track format.</div></div>
+      <div class="tl-item"><div class="tl-year">2025</div><div class="tl-title">Global stage</div><div class="tl-desc">42 countries represented. The Launchpad surfaces 16 startups now worth $4B+.</div></div>
+      <div class="tl-item"><div class="tl-year">2026</div><div class="tl-title">What's next</div><div class="tl-desc">120 speakers, 8,500 attendees, three days of the densest programming we've ever shipped.</div></div>
     </div>
   </div>
 </section>
 
-<!-- Team -->
-<section>
-  <div class="container">
-    <h2 class="section-title reveal">The <span class="grad-text">core team</span></h2>
-    <p class="section-sub reveal">A small group obsessed with the details that don't show up on a stage.</p>
-    <div class="team-grid">
-      <div class="team-card reveal"><div class="team-avatar">EL</div><h4>Eva Lindgren</h4><div class="role">Founder & CEO</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
-      <div class="team-card reveal"><div class="team-avatar">JN</div><h4>Jordan Nakamura</h4><div class="role">Head of Programming</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
-      <div class="team-card reveal"><div class="team-avatar">PR</div><h4>Priya Raman</h4><div class="role">Experience Design</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
-      <div class="team-card reveal"><div class="team-avatar">DM</div><h4>Diego Moreno</h4><div class="role">Partnerships</div><div class="team-social"><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- Skills -->
 <section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="container">
-    <h2 class="section-title reveal">What we <span class="grad-text">obsess</span> over</h2>
-    <p class="section-sub reveal">The craft beneath every NEXUS event.</p>
-    <div class="skills reveal">
-      <div class="skill"><div class="skill-head"><span>Programming & curation</span><span>98%</span></div><div class="bar"><span data-w="98"></span></div></div>
-      <div class="skill"><div class="skill-head"><span>Stage production</span><span>95%</span></div><div class="bar"><span data-w="95"></span></div></div>
-      <div class="skill"><div class="skill-head"><span>Attendee experience</span><span>93%</span></div><div class="bar"><span data-w="93"></span></div></div>
-      <div class="skill"><div class="skill-head"><span>Brand & design</span><span>90%</span></div><div class="bar"><span data-w="90"></span></div></div>
+    <h2 class="section-title reveal">By the <span class="grad-text">numbers</span></h2>
+    <p class="section-sub reveal">A snapshot of the NEXUS community.</p>
+    <div class="stats-row">
+      <div class="reveal"><div class="stat-num counter" data-target="30000">0</div><div class="stat-lbl">Alumni</div></div>
+      <div class="reveal"><div class="stat-num counter" data-target="42">0</div><div class="stat-lbl">Countries</div></div>
+      <div class="reveal"><div class="stat-num counter" data-target="380">0</div><div class="stat-lbl">Speakers all-time</div></div>
+      <div class="reveal"><div class="stat-num counter" data-target="98">0</div><div class="stat-lbl">% NPS 2025</div></div>
     </div>
   </div>
 </section>
 
-<!-- Why us -->
 <section>
   <div class="container">
-    <h2 class="section-title reveal">Why <span class="grad-text">NEXUS</span></h2>
-    <p class="section-sub reveal">Four reasons people clear their calendars for us.</p>
-    <div class="why-grid">
-      <div class="why-card reveal"><i class="fa-solid fa-filter"></i><h4>No-fluff curation</h4><p>Every talk is vetted by working practitioners — not a content committee.</p></div>
-      <div class="why-card reveal"><i class="fa-solid fa-bolt"></i><h4>Built for builders</h4><p>Workshops outnumber keynotes. You leave with code, not slides.</p></div>
-      <div class="why-card reveal"><i class="fa-solid fa-users"></i><h4>The right room</h4><p>Carefully balanced attendee mix means the hallway track is as good as the stage.</p></div>
-      <div class="why-card reveal"><i class="fa-solid fa-heart"></i><h4>Hospitality first</h4><p>Sleep matters. Food matters. We treat attendees like the guests they are.</p></div>
+    <h2 class="section-title reveal">The <span class="grad-text">team</span></h2>
+    <p class="section-sub reveal">A small group obsessed with making three days feel like a year of growth.</p>
+    <div class="team-grid">
+      <div class="team-card reveal"><div class="team-avatar">EM</div><div class="team-name">Elena Marquez</div><div class="team-role">Founder & CEO</div><div class="team-socials"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div></div>
+      <div class="team-card reveal"><div class="team-avatar" style="background:linear-gradient(135deg,#22d3ee,#7c5cff)">JR</div><div class="team-name">Jamal Robinson</div><div class="team-role">Head of Programming</div><div class="team-socials"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div></div>
+      <div class="team-card reveal"><div class="team-avatar" style="background:linear-gradient(135deg,#ff4f9d,#7c5cff)">YT</div><div class="team-name">Yuki Tanaka</div><div class="team-role">Director of Production</div><div class="team-socials"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div></div>
+      <div class="team-card reveal"><div class="team-avatar" style="background:linear-gradient(135deg,#22c55e,#22d3ee)">AO</div><div class="team-name">Adaeze Okonkwo</div><div class="team-role">Partnerships Lead</div><div class="team-socials"><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a></div></div>
     </div>
   </div>
 </section>
 
-<!-- Stats -->
-<section class="stats">
+<section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="container">
-    <div class="stats-grid">
-      <div class="reveal"><div class="stat-num counter" data-target="8500">0</div><div class="stat-lbl">Attendees</div></div>
-      <div class="reveal"><div class="stat-num counter" data-target="240">0</div><div class="stat-lbl">Partner companies</div></div>
-      <div class="reveal"><div class="stat-num counter" data-target="98">0</div><div class="stat-lbl">NPS score</div></div>
-      <div class="reveal"><div class="stat-num counter" data-target="7">0</div><div class="stat-lbl">Editions</div></div>
+    <h2 class="section-title reveal">How we <span class="grad-text">curate</span></h2>
+    <p class="section-sub reveal">Every talk on the NEXUS schedule survives a four-stage filter.</p>
+    <div class="process-grid">
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Source</h4><p style="color:var(--muted);font-size:.92rem">2,400 proposals. Hand-tracked from research labs, GitHub, and Hacker News.</p></div>
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Review</h4><p style="color:var(--muted);font-size:.92rem">Domain experts score each submission across novelty, depth, and clarity.</p></div>
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Rehearse</h4><p style="color:var(--muted);font-size:.92rem">Every speaker does at least one full dress rehearsal with our editorial team.</p></div>
+      <div class="process-step reveal"><h4 style="margin-bottom:8px">Ship</h4><p style="color:var(--muted);font-size:.92rem">Three days of talks where every minute earns its place on stage.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2 class="section-title" style="margin-bottom:8px">Ready to be in the <span class="grad-text">room</span>?</h2>
+      <p style="color:var(--muted);margin-bottom:24px">8,500 passes. We sold out in 9 days last year.</p>
+      <a href="signup.html" class="btn btn-primary"><i class="fa-solid fa-ticket"></i> Reserve your seat</a>
     </div>
   </div>
 </section>
@@ -264,17 +290,14 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col">
-        <!-- <div class="logo" style="margin-bottom:16px"><span class="logo-dot"></span> NEXUS<span class="grad-text">26</span></div> -->
-         <a class="nav-logo" href="index.html">
-          <!-- LOGO IMAGE -->
-          <img 
-            src="./stackly_blue_color_logo.png" 
-            alt="CareFirst Logo"
-            class="logo-img">
-            </a>
-        <p>The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
+        <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+        <p style="margin-top:14px">The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
         <div class="socials">
-          <a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-x-twitter"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
       <div class="foot-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
@@ -284,23 +307,54 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
     <div class="foot-bot">© 2026 NEXUS Conference. Crafted for builders.</div>
   </div>
 </footer>
-
-<button id="toTop"><i class="fa-solid fa-arrow-up"></i></button>
-
+<button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 <script>
-window.addEventListener('load',()=>setTimeout(()=>preloader.classList.add('done'),400));
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('done'),400)});
 const nav=document.getElementById('nav'),toTop=document.getElementById('toTop'),sp=document.getElementById('scroll-progress');
-addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';nav.classList.toggle('scrolled',scrollY>40);toTop.classList.toggle('show',scrollY>500)});
+window.addEventListener('scroll',()=>{const h=document.documentElement;sp.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';nav.classList.toggle('scrolled',scrollY>40);toTop.classList.toggle('show',scrollY>500)});
 toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-const ham=document.getElementById('ham'),nl=document.getElementById('navLinks');ham.onclick=()=>nl.classList.toggle('open');
-const tb=document.getElementById('themeBtn');if(localStorage.getItem('theme')==='light'){document.body.classList.add('light');tb.innerHTML='<i class="fa-solid fa-sun"></i>'}
+const ham=document.getElementById('ham'),nl=document.getElementById('navLinks'),navClose=document.getElementById('navClose'),navOverlay=document.getElementById('navOverlay');
+function openNav(){nl.classList.add('open');navOverlay.classList.add('open');ham.innerHTML='<i class="fa-solid fa-xmark"></i>';document.body.style.overflow='hidden'}
+function closeNav(){nl.classList.remove('open');navOverlay.classList.remove('open');ham.innerHTML='<i class="fa-solid fa-bars"></i>';document.body.style.overflow=''}
+ham.onclick=()=>nl.classList.contains('open')?closeNav():openNav();
+navClose.onclick=closeNav;navOverlay.onclick=closeNav;
+nl.querySelectorAll('a').forEach(a=>a.onclick=closeNav);
+const tb=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme');
+if(saved==='light'){document.body.classList.add('light');tb.innerHTML='<i class="fa-solid fa-sun"></i>'}
 tb.onclick=()=>{document.body.classList.toggle('light');const l=document.body.classList.contains('light');localStorage.setItem('theme',l?'light':'dark');tb.innerHTML=l?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'};
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;const t=+e.target.dataset.target,d=1600,s=performance.now();const tick=n=>{const p=Math.min(1,(n-s)/d);e.target.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
 document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('[data-w]').forEach(s=>s.style.width=s.dataset.w+'%')}),{threshold:.3});
-document.querySelectorAll('.skills').forEach(el=>sio.observe(el));
 </script>
-</body>
-</html>
+<script>
+/* Hero animation — global community of alumni orbiting NEXUS */
+(function(){
+  const c=document.getElementById('heroCanvas');if(!c)return;
+  const ctx=c.getContext('2d');let W,H,dpr,cx,cy;
+  function resize(){dpr=Math.min(window.devicePixelRatio||1,2);const r=c.getBoundingClientRect();W=r.width;H=r.height;cx=W/2;cy=H/2;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  resize();addEventListener('resize',resize);
+  const rings=[];for(let i=0;i<6;i++){const rr=70+i*52;const n=8+i*3;const arr=[];for(let j=0;j<n;j++)arr.push({a:Math.random()*6.283,sp:(.0007+Math.random()*.0014)*(i%2?1:-1)});rings.push({r:rr,nodes:arr,tilt:.32+i*.08});}
+  const stars=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1,p:Math.random()*6.283}));
+  let t=0;
+  function loop(){
+    t++;
+    ctx.fillStyle='rgba(6,7,13,.28)';ctx.fillRect(0,0,W,H);
+    for(const s of stars){const a=.3+Math.sin(t*.04+s.p)*.4;ctx.fillStyle='rgba(255,255,255,'+a*.5+')';ctx.fillRect(s.x,s.y,s.r,s.r);}
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,320);g.addColorStop(0,'rgba(124,92,255,.32)');g.addColorStop(.6,'rgba(34,211,238,.08)');g.addColorStop(1,'rgba(124,92,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(const ring of rings){
+      ctx.strokeStyle='rgba(34,211,238,.12)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(cx,cy,ring.r,ring.r*ring.tilt,0,0,6.283);ctx.stroke();
+      const pts=[];for(const n of ring.nodes){n.a+=n.sp;pts.push({x:cx+Math.cos(n.a)*ring.r,y:cy+Math.sin(n.a)*ring.r*ring.tilt});}
+      for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];ctx.strokeStyle='rgba(124,92,255,.28)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+      for(const p of pts){ctx.fillStyle='rgba(255,79,157,.95)';ctx.beginPath();ctx.arc(p.x,p.y,2.3,0,6.283);ctx.fill();ctx.fillStyle='rgba(34,211,238,.2)';ctx.beginPath();ctx.arc(p.x,p.y,7,0,6.283);ctx.fill();}
+    }
+    const pulse=1+Math.sin(t*.04)*.18;
+    ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(cx,cy,6*pulse,0,6.283);ctx.fill();
+    ctx.fillStyle='rgba(124,92,255,.35)';ctx.beginPath();ctx.arc(cx,cy,22*pulse,0,6.283);ctx.fill();
+    requestAnimationFrame(loop);
+  }
+  ctx.fillStyle='#06070d';ctx.fillRect(0,0,W,H);loop();
+})();
+</script>
+</body></html>
