@@ -20,8 +20,8 @@
   --glow:0 0 40px rgba(124,92,255,.45);
   --r:18px;
 }
-html,body{scroll-behavior:smooth}
-body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;width:100%;max-width:100vw;position:relative}
 body.light{--bg:#f5f6fb;--bg-2:#ffffff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08)}
 h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 a{color:inherit;text-decoration:none}
@@ -34,7 +34,7 @@ section{padding:100px 0;position:relative}
 
 /* ===== Preloader ===== */
 #preloader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
-#preloader.done{opacity:0;visibility:hidden}
+#preloader.done{opacity:0;visibility:hidden;pointer-events:none}
 .loader-ring{width:64px;height:64px;border-radius:50%;border:3px solid transparent;border-top-color:var(--primary);border-right-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -48,11 +48,11 @@ body.light .nav.scrolled{background:rgba(255,255,255,.7)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between}
 .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px}
 .logo-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
-.nav-links{display:flex;gap:36px;list-style:none}
-.nav-links a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
-.nav-links a:hover,.nav-links a.active{color:var(--text)}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
-.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links-list{display:flex;gap:36px;list-style:none}
+.nav-links-list a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
+.nav-links-list a:hover,.nav-links-list a.active{color:var(--text)}
+.nav-links-list a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
+.nav-links-list a:hover::after,.nav-links-list a.active::after{width:100%}
 .nav-cta{display:flex;align-items:center;gap:14px}
 .theme-toggle{background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);cursor:pointer;transition:.3s}
 .theme-toggle:hover{transform:rotate(20deg);border-color:var(--primary)}
@@ -61,15 +61,31 @@ body.light .nav.scrolled{background:rgba(255,255,255,.7)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(124,92,255,.7)}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
 .btn-ghost:hover{border-color:var(--primary)}
-.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:4px;flex-shrink:0}
+/* nav-drawer hidden on desktop, shown as slide panel on mobile */
+.nav-drawer{display:flex;align-items:center}
+/* Close button inside drawer */
+.nav-close{display:none;position:absolute;top:20px;right:20px;background:var(--surface);border:1px solid var(--border);width:44px;height:44px;border-radius:50%;place-items:center;color:var(--text);cursor:pointer;font-size:1.2rem;transition:.3s;z-index:10;flex-shrink:0}
+.nav-close:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:rotate(90deg)}
+/* Dark overlay */
+.nav-overlay{visibility:hidden;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;backdrop-filter:blur(4px);opacity:0;transition:opacity .3s,visibility .3s}
+.nav-overlay.open{visibility:visible;opacity:1}
+@media(max-width:900px){
+  .nav-drawer{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;align-items:flex-start;padding:80px 30px 40px;transition:.4s cubic-bezier(.4,0,.2,1);border-left:1px solid var(--border);overflow-y:auto;z-index:101}
+  .nav-drawer.open{right:0;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+  .nav-links-list{flex-direction:column;gap:24px}
+  .nav-links-list a{font-size:1.1rem}
+  .nav-close{display:grid}
+}
+.logo-img{width:110px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:5px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 
 /* ===== Hero ===== */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:120px}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 12s ease-in-out infinite}
-.orb-1{width:480px;height:480px;background:var(--primary);top:-120px;left:-100px}
-.orb-2{width:380px;height:380px;background:var(--accent);bottom:-80px;right:-80px;animation-delay:-4s}
-.orb-3{width:300px;height:300px;background:var(--pink);top:40%;left:40%;animation-delay:-8s}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:120px;max-width:100%}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 12s ease-in-out infinite;pointer-events:none}
+.orb-1{width:min(480px,100vw);height:min(480px,100vw);background:var(--primary);top:-120px;left:-100px}
+.orb-2{width:min(380px,80vw);height:min(380px,80vw);background:var(--accent);bottom:-80px;right:-80px;animation-delay:-4s}
+.orb-3{width:min(300px,70vw);height:min(300px,70vw);background:var(--pink);top:40%;left:40%;animation-delay:-8s}
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at center,black 30%,transparent 70%);opacity:.4}
 .hero-content{position:relative;z-index:2;text-align:center;max-width:920px;margin:0 auto}
@@ -92,19 +108,10 @@ body.light .nav.scrolled{background:rgba(255,255,255,.7)}
 /* ===== Reveal ===== */
 .reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-
-/* ===== Events ===== */
-.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.event-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.4s;position:relative}
-.event-card:hover{transform:translateY(-8px);border-color:var(--primary);box-shadow:0 20px 60px -20px rgba(124,92,255,.4)}
-.event-img{height:200px;background:var(--grad);position:relative;overflow:hidden;display:grid;place-items:center;font-size:3rem;color:#fff}
-.event-card:nth-child(2) .event-img{background:linear-gradient(135deg,#22d3ee,#7c5cff)}
-.event-card:nth-child(3) .event-img{background:linear-gradient(135deg,#ff4f9d,#7c5cff)}
-.event-body{padding:24px}
-.event-tag{display:inline-block;font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:8px}
-.event-card h3{font-size:1.3rem;margin-bottom:10px}
-.event-card p{color:var(--muted);font-size:.92rem;margin-bottom:18px}
-.event-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);padding-top:14px}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal-left.in{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal-right.in{opacity:1;transform:translateX(0)}
 
 /* ===== Stats ===== */
 .stats{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
@@ -112,37 +119,143 @@ body.light .nav.scrolled{background:rgba(255,255,255,.7)}
 .stat-num{font-family:'Space Grotesk',sans-serif;font-size:3.2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat-lbl{color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-size:.8rem;margin-top:8px}
 
+/* ===== Enhanced Events ===== */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.event-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:.5s cubic-bezier(.2,.8,.2,1);position:relative;group:true}
+.event-card:hover{transform:translateY(-12px) scale(1.01);border-color:rgba(124,92,255,.5);box-shadow:0 30px 80px -20px rgba(124,92,255,.35),0 0 0 1px rgba(124,92,255,.15)}
+.event-img{height:240px;position:relative;overflow:hidden;display:grid;place-items:center}
+.event-img img{width:100%;height:100%;object-fit:cover;transition:.6s ease}
+.event-card:hover .event-img img{transform:scale(1.08)}
+.event-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(6,7,13,0) 40%, rgba(6,7,13,.85) 100%);z-index:1}
+.event-img-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);z-index:2;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);display:grid;place-items:center;font-size:2rem;color:#fff;border:2px solid rgba(255,255,255,.2);transition:.4s}
+.event-card:hover .event-img-icon{background:rgba(124,92,255,.3);border-color:var(--primary);transform:translate(-50%,-60%) scale(1.1)}
+.event-date-chip{position:absolute;bottom:16px;right:16px;z-index:2;background:rgba(6,7,13,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-size:.8rem;color:#fff;font-weight:600}
+.event-body{padding:26px}
+.event-tag{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:10px;font-weight:600}
+.event-tag::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:50%}
+.event-card:nth-child(2) .event-tag{color:var(--primary)}
+.event-card:nth-child(2) .event-tag::before{background:var(--primary)}
+.event-card:nth-child(3) .event-tag{color:var(--pink)}
+.event-card:nth-child(3) .event-tag::before{background:var(--pink)}
+.event-card h3{font-size:1.35rem;margin-bottom:10px;transition:.3s}
+.event-card:hover h3{color:var(--accent)}
+.event-card p{color:var(--muted);font-size:.92rem;margin-bottom:20px;line-height:1.7}
+.event-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);padding-top:16px}
+.event-meta span{display:flex;align-items:center;gap:6px}
+.event-arrow{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;color:var(--primary);font-weight:600;margin-top:14px;transition:.3s}
+.event-card:hover .event-arrow{gap:12px}
+
+/* ===== Feature strip ===== */
+.feature-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:80px}
+.feat-item{padding:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;transition:.4s;position:relative;overflow:hidden}
+.feat-item::after{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s;z-index:0}
+.feat-item:hover{border-color:rgba(124,92,255,.4);transform:translateY(-6px)}
+.feat-item:hover::after{opacity:.05}
+.feat-item>*{position:relative;z-index:1}
+.feat-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px;background:rgba(124,92,255,.12);color:var(--primary);transition:.4s}
+.feat-item:nth-child(2) .feat-icon{background:rgba(34,211,238,.12);color:var(--accent)}
+.feat-item:nth-child(3) .feat-icon{background:rgba(255,79,157,.12);color:var(--pink)}
+.feat-item:nth-child(4) .feat-icon{background:rgba(34,197,94,.12);color:#22c55e}
+.feat-item:hover .feat-icon{transform:scale(1.1) rotate(-5deg)}
+.feat-item h4{font-size:1rem;margin-bottom:8px}
+.feat-item p{color:var(--muted);font-size:.88rem;line-height:1.6}
+
+/* ===== Speakers teaser ===== */
+.speakers-section{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.speakers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.speaker-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;transition:.4s;cursor:pointer;position:relative;overflow:hidden}
+.speaker-card::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s}
+.speaker-card:hover{transform:translateY(-8px);border-color:rgba(124,92,255,.5);box-shadow:0 20px 50px -15px rgba(124,92,255,.3)}
+.speaker-card:hover::before{opacity:.05}
+.speaker-card>*{position:relative;z-index:1}
+.speaker-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 14px;overflow:hidden;border:2px solid var(--border);transition:.4s;position:relative}
+.speaker-card:hover .speaker-avatar{border-color:var(--primary);box-shadow:0 0 20px rgba(124,92,255,.4)}
+.speaker-avatar img{width:100%;height:100%;object-fit:cover}
+.speaker-avatar .av-placeholder{width:100%;height:100%;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:1.5rem;font-weight:700;font-family:'Space Grotesk',sans-serif}
+.speaker-name{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.speaker-role{font-size:.8rem;color:var(--muted)}
+.speaker-company{font-size:.78rem;color:var(--primary);margin-top:4px}
+
+/* ===== Schedule ===== */
+.schedule-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+.tab-btn{padding:10px 22px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.9rem;cursor:pointer;transition:.3s;font-family:'Sora',sans-serif;font-weight:500}
+.tab-btn.active,.tab-btn:hover{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.schedule-list{display:none;flex-direction:column;gap:14px}
+.schedule-list.active{display:flex}
+.sched-item{display:flex;gap:20px;align-items:flex-start;padding:22px 24px;background:var(--surface);border:1px solid var(--border);border-radius:14px;transition:.4s;cursor:pointer}
+.sched-item:hover{border-color:rgba(124,92,255,.3);background:rgba(124,92,255,.04)}
+.sched-time{min-width:90px;font-size:.85rem;color:var(--accent);font-weight:600;font-family:'Space Grotesk',sans-serif;padding-top:2px;white-space:nowrap}
+.sched-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);margin-top:6px;flex-shrink:0;box-shadow:0 0 10px rgba(124,92,255,.5)}
+.sched-info{flex:1}
+.sched-title{font-size:1rem;font-weight:600;margin-bottom:4px}
+.sched-meta{display:flex;gap:14px;color:var(--muted);font-size:.83rem;flex-wrap:wrap}
+.sched-meta span{display:flex;align-items:center;gap:5px}
+.sched-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.73rem;font-weight:600;background:rgba(124,92,255,.12);color:var(--primary);margin-left:auto;flex-shrink:0}
+
+/* ===== Venue ===== */
+.venue-section{overflow:hidden}
+.venue-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.venue-img-wrap{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.venue-img-wrap img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.venue-img-wrap:hover img{transform:scale(1.04)}
+.venue-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,255,.2),rgba(34,211,238,.1));pointer-events:none}
+.venue-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.25);border-radius:999px;font-size:.82rem;color:var(--primary);font-weight:600;margin-bottom:16px}
+.venue-info h2{font-size:clamp(1.8rem,3.5vw,2.8rem);margin-bottom:18px}
+.venue-info p{color:var(--muted);font-size:1rem;line-height:1.8;margin-bottom:28px}
+.venue-features{display:flex;flex-direction:column;gap:12px}
+.venue-feat{display:flex;align-items:center;gap:12px;font-size:.92rem;color:var(--muted)}
+.venue-feat i{width:36px;height:36px;border-radius:10px;background:rgba(124,92,255,.1);display:grid;place-items:center;color:var(--primary);font-size:.9rem;flex-shrink:0}
+
 /* ===== Testimonials ===== */
 .test-wrap{max-width:760px;margin:0 auto;position:relative}
 .test-track{overflow:hidden}
 .test-slide{padding:40px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);text-align:center;display:none}
 .test-slide.active{display:block;animation:fadeUp .5s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.test-slide p{font-size:1.15rem;font-style:italic;margin-bottom:24px;color:var(--text)}
-.test-avatar{width:60px;height:60px;border-radius:50%;background:var(--grad);margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.3rem}
+.test-quote-icon{font-size:3rem;color:var(--primary);opacity:.3;margin-bottom:16px;line-height:1}
+.test-slide p{font-size:1.15rem;font-style:italic;margin-bottom:24px;color:var(--text);line-height:1.8}
+.test-avatar{width:64px;height:64px;border-radius:50%;background:var(--grad);margin:0 auto 12px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.3rem;box-shadow:0 0 20px rgba(124,92,255,.3)}
 .test-name{font-weight:600}
 .test-role{color:var(--muted);font-size:.9rem}
+.test-stars{color:#f59e0b;font-size:1rem;margin-top:8px;letter-spacing:2px}
 .test-dots{display:flex;gap:10px;justify-content:center;margin-top:24px}
 .test-dot{width:10px;height:10px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:.3s}
 .test-dot.active{background:var(--grad);width:30px;border-radius:5px}
 
 /* ===== Gallery ===== */
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.gal-item{aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:var(--surface);position:relative;cursor:pointer}
-.gal-item::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.8;transition:.4s;z-index:1}
-.gal-item::after{content:"\f00e";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:2rem;opacity:0;transition:.4s;z-index:2}
-.gal-item:hover::before{opacity:.4}
-.gal-item:hover::after{opacity:1}
-.gal-item img,.gal-item .ph{width:100%;height:100%;object-fit:cover;transition:.6s;background:linear-gradient(135deg,#1a1d2e,#2a2d4e);display:grid;place-items:center;color:#fff;font-size:2.5rem}
-.gal-item:hover img,.gal-item:hover .ph{transform:scale(1.15)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto;gap:14px}
+.gal-item{border-radius:var(--r);overflow:hidden;position:relative;cursor:pointer;background:var(--surface)}
+.gal-item.wide{grid-column:span 2}
+.gal-item.tall{grid-row:span 2}
+.gal-item .gal-inner{width:100%;height:100%;min-height:200px;position:relative;overflow:hidden;transition:.6s}
+.gal-item.tall .gal-inner{min-height:414px}
+.gal-item.wide.tall .gal-inner{min-height:414px}
+.gal-item .gal-inner img,.gal-item .ph{width:100%;height:100%;object-fit:cover;transition:.6s}
+.gal-item .ph{background:linear-gradient(135deg,#1a1d2e,#2a2d4e);display:grid;place-items:center;position:relative;min-height:200px}
+.gal-item.tall .ph{min-height:414px}
+.ph-icon{font-size:2.5rem;color:rgba(255,255,255,.15)}
+.ph-label{position:absolute;bottom:16px;left:16px;font-size:.82rem;color:rgba(255,255,255,.5);font-weight:500}
+.gal-item:hover .gal-inner{transform:scale(1.06)}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,7,13,.9) 0%,transparent 50%);opacity:0;transition:.4s;z-index:2;display:flex;align-items:flex-end;padding:20px}
+.gal-item:hover .gal-overlay{opacity:1}
+.gal-overlay span{color:#fff;font-size:.9rem;font-weight:600}
+
+/* ===== Sponsors ===== */
+.sponsors-section{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.sponsors-row{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;align-items:center}
+.sponsor-item{padding:18px 28px;background:var(--surface);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;min-width:140px;transition:.4s;opacity:.6}
+.sponsor-item:hover{opacity:1;border-color:rgba(124,92,255,.3);transform:translateY(-4px)}
+.sponsor-item span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;color:var(--muted)}
 
 /* ===== Newsletter ===== */
 .newsletter{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
-.newsletter::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.1;z-index:0}
-.newsletter > *{position:relative;z-index:1}
+.newsletter::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.06;z-index:0}
+.newsletter::after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--primary);filter:blur(120px);opacity:.08;top:-100px;right:-100px;pointer-events:none}
+.newsletter>*{position:relative;z-index:1}
 .news-form{display:flex;gap:10px;max-width:480px;margin:24px auto 0;flex-wrap:wrap;justify-content:center}
-.news-form input{flex:1;min-width:220px;padding:14px 20px;background:var(--bg);border:1px solid var(--border);border-radius:999px;color:var(--text);font-family:inherit;outline:none;transition:.3s}
+.news-form input{flex:1;min-width:220px;padding:14px 20px;background:var(--bg);border:1px solid var(--border);border-radius:999px;color:var(--text);font-family:inherit;outline:none;transition:.3s;font-size:.95rem}
 .news-form input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,92,255,.2)}
+.news-form input::placeholder{color:var(--muted)}
 
 /* ===== Footer ===== */
 footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 30px;margin-top:60px}
@@ -150,7 +263,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 .foot-col h4{font-size:1rem;margin-bottom:18px;text-transform:uppercase;letter-spacing:.1em}
 .foot-col p,.foot-col a{color:var(--muted);font-size:.92rem;display:block;margin-bottom:10px;transition:.3s}
 .foot-col a:hover{color:var(--text);transform:translateX(4px)}
-.socials{display:flex;gap:12px;margin-top:16px}
+.socials{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
 .socials a{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.3s;margin:0}
 .socials a:hover{background:var(--grad);color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:var(--glow);border-color:transparent}
 .foot-bot{border-top:1px solid var(--border);padding-top:24px;text-align:center;color:var(--muted);font-size:.88rem}
@@ -161,24 +274,63 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 #toTop:hover{transform:translateY(-4px)}
 
 /* ===== Responsive ===== */
-@media (max-width:900px){
-  .nav-links{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;padding:100px 30px;transition:.4s;border-left:1px solid var(--border)}
-  .nav-links.open{right:0}
+/* Contain ALL sections so nothing bleeds */
+section,header,footer,.stats,.speakers-section,.sponsors-section,.venue-section{max-width:100%;overflow:hidden}
+
+@media(max-width:1024px){
+  .venue-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-item.wide{grid-column:span 1}
+}
+@media(max-width:900px){
+@media(max-width:900px){
   .hamburger{display:block}
   .foot-grid{grid-template-columns:1fr 1fr}
   section{padding:70px 0}
+  /* Kill translateX slide animations on mobile — they cause scroll */
+  .reveal-left,.reveal-right{transform:translateY(30px)}
+  .reveal-left.in,.reveal-right.in{transform:translateY(0)}
 }
-@media (max-width:560px){.foot-grid{grid-template-columns:1fr}.cd-box{min-width:80px;padding:16px 18px}.cd-num{font-size:1.8rem}}
-
-.logo-img{
-  width:110px;
-  height:42px;
-  object-fit:contain;
-  border-radius:10px;
-  background:#fff;
-  padding:5px;
-  box-shadow:0 4px 12px rgba(0,0,0,.12);
-  
+  /* Kill translateX slide animations on mobile — they cause scroll */
+  .reveal-left,.reveal-right{transform:translateY(30px)}
+  .reveal-left.in,.reveal-right.in{transform:translateY(0)}
+}
+@media(max-width:600px){
+  .foot-grid{grid-template-columns:1fr}
+  .cd-box{min-width:70px;padding:14px 16px}
+  .cd-num{font-size:1.7rem}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gal-item.tall .ph,.gal-item.tall .gal-inner{min-height:220px}
+  .newsletter{padding:36px 20px}
+  .news-form{flex-direction:column;align-items:stretch}
+  .news-form input{min-width:unset;width:100%}
+  .news-form .btn{width:100%;justify-content:center}
+  .venue-grid{gap:30px}
+  .speakers-grid{grid-template-columns:repeat(2,1fr)}
+  /* Schedule items: stack time + content vertically */
+  .sched-item{flex-wrap:wrap;gap:10px;padding:16px}
+  .sched-time{min-width:unset;width:100%}
+  .sched-badge{margin-left:0;margin-top:6px}
+  /* Hero text */
+  .hero h1{font-size:clamp(2rem,8vw,3rem)}
+  .hero p{font-size:1rem}
+  /* Nav CTA: shrink buttons instead of hiding */
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding:9px 14px;font-size:.82rem}
+  .hamburger{display:block!important}
+  /* Feature strip: 1 col */
+  .feature-strip{grid-template-columns:1fr}
+  /* Sponsors wrap tighter */
+  .sponsors-row{gap:14px}
+  .sponsor-item{min-width:110px;padding:14px 18px}
+}
+@media(max-width:400px){
+  .gallery-grid{grid-template-columns:1fr}
+  .gal-item.wide,.gal-item.tall{grid-column:span 1;grid-row:span 1}
+  .gal-item.tall .ph,.gal-item.tall .gal-inner{min-height:180px}
+  .countdown{gap:10px}
+  .cd-box{min-width:60px;padding:12px}
+  .cd-num{font-size:1.4rem}
 }
 
 </style>
@@ -191,24 +343,25 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 <!-- Scroll progress -->
 <div id="scroll-progress"></div>
 
-<!-- Nav -->
+<!-- Mobile nav overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- Nav (unchanged) -->
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <!-- <a href="index.html" class="logo"><span class="logo-dot"></span> NEXUS<span class="grad-text">26</span></a> -->
-     <a class="nav-logo" href="index.html">
-    <!-- LOGO IMAGE -->
-    <img 
-      src="./stackly_blue_color_logo.png" 
-      alt="CareFirst Logo"
-      class="logo-img">
-      </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="dashboard.html">Dashboard</a></li>
-    </ul>
+    <a class="nav-logo" href="index.html">
+      <img src="./stackly_blue_color_logo.png" alt="CareFirst Logo" class="logo-img">
+    </a>
+    <div class="nav-drawer" id="navLinks">
+      <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      <ul class="nav-links-list">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </div>
     <div class="nav-cta">
       <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
       <a href="login.html" class="btn btn-ghost">Log in</a>
@@ -218,7 +371,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
   </div>
 </nav>
 
-<!-- Hero -->
+<!-- Hero (unchanged structure) -->
 <header class="hero">
   <div class="hero-bg">
     <div class="grid-bg"></div>
@@ -234,8 +387,6 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
       <a href="signup.html" class="btn btn-primary pulse-glow"><i class="fa-solid fa-ticket"></i> Reserve your seat</a>
       <a href="#events" class="btn btn-ghost"><i class="fa-solid fa-play"></i> Watch trailer</a>
     </div>
-
-    <!-- Countdown -->
     <div class="countdown" id="cd">
       <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
       <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
@@ -257,39 +408,169 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
   </div>
 </section>
 
-<!-- Upcoming events -->
+<!-- Events (enhanced) -->
 <section id="events">
   <div class="container">
     <h2 class="section-title reveal">Upcoming <span class="grad-text">tracks</span></h2>
     <p class="section-sub reveal">Pick your path through three days of deep technical talks, hands-on labs, and after-hours culture.</p>
     <div class="events-grid">
+
       <article class="event-card reveal">
-        <div class="event-img"><i class="fa-solid fa-brain"></i></div>
+        <div class="event-img">
+          <!-- Unsplash event/conference image -->
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80&fit=crop" alt="AI Frontier keynote stage" loading="lazy" onerror="this.style.display='none'">
+          <div class="event-img-overlay"></div>
+          <div class="event-img-icon"><i class="fa-solid fa-brain"></i></div>
+          <div class="event-date-chip"><i class="fa-regular fa-calendar"></i> Mar 18</div>
+        </div>
         <div class="event-body">
           <span class="event-tag">Day 1 · Main Stage</span>
           <h3>The AI Frontier</h3>
           <p>Keynotes from OpenAI, Anthropic, and DeepMind on what comes after foundation models.</p>
-          <div class="event-meta"><span><i class="fa-regular fa-calendar"></i> Mar 18</span><span><i class="fa-solid fa-location-dot"></i> Hall A</span></div>
+          <div class="event-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Hall A</span>
+            <span><i class="fa-solid fa-users"></i> 2,400 seats</span>
+          </div>
+          <div class="event-arrow">Explore track <i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </article>
-      <article class="event-card reveal">
-        <div class="event-img"><i class="fa-solid fa-cube"></i></div>
+
+      <article class="event-card reveal" style="transition-delay:.12s">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=600&q=80&fit=crop" alt="Web3 workshop hands-on lab" loading="lazy" onerror="this.style.display='none'">
+          <div class="event-img-overlay"></div>
+          <div class="event-img-icon"><i class="fa-solid fa-cube"></i></div>
+          <div class="event-date-chip"><i class="fa-regular fa-calendar"></i> Mar 19</div>
+        </div>
         <div class="event-body">
           <span class="event-tag">Day 2 · Workshop</span>
           <h3>Building on Web3</h3>
           <p>Hands-on labs covering zero-knowledge proofs, intent-based architectures, and rollups.</p>
-          <div class="event-meta"><span><i class="fa-regular fa-calendar"></i> Mar 19</span><span><i class="fa-solid fa-location-dot"></i> Lab 3</span></div>
+          <div class="event-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Lab 3</span>
+            <span><i class="fa-solid fa-users"></i> 600 seats</span>
+          </div>
+          <div class="event-arrow">Explore track <i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </article>
-      <article class="event-card reveal">
-        <div class="event-img"><i class="fa-solid fa-rocket"></i></div>
+
+      <article class="event-card reveal" style="transition-delay:.24s">
+        <div class="event-img">
+          <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80&fit=crop" alt="Startup launchpad demo day" loading="lazy" onerror="this.style.display='none'">
+          <div class="event-img-overlay"></div>
+          <div class="event-img-icon"><i class="fa-solid fa-rocket"></i></div>
+          <div class="event-date-chip"><i class="fa-regular fa-calendar"></i> Mar 20</div>
+        </div>
         <div class="event-body">
           <span class="event-tag">Day 3 · Showcase</span>
           <h3>Startup Launchpad</h3>
           <p>Forty hand-picked startups demo to a room of operators, founders, and investors.</p>
-          <div class="event-meta"><span><i class="fa-regular fa-calendar"></i> Mar 20</span><span><i class="fa-solid fa-location-dot"></i> Pavilion</span></div>
+          <div class="event-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Pavilion</span>
+            <span><i class="fa-solid fa-users"></i> 1,200 seats</span>
+          </div>
+          <div class="event-arrow">Explore track <i class="fa-solid fa-arrow-right"></i></div>
         </div>
       </article>
+
+    </div>
+
+    <!-- Feature strip -->
+    <div class="feature-strip">
+      <div class="feat-item reveal">
+        <div class="feat-icon"><i class="fa-solid fa-wifi"></i></div>
+        <h4>Hybrid Access</h4>
+        <p>Watch every session live or on-demand from anywhere in the world.</p>
+      </div>
+      <div class="feat-item reveal" style="transition-delay:.1s">
+        <div class="feat-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h4>Networking Lounges</h4>
+        <p>AI-matched meetings, open desks, and evening socials across 3 floors.</p>
+      </div>
+      <div class="feat-item reveal" style="transition-delay:.2s">
+        <div class="feat-icon"><i class="fa-solid fa-certificate"></i></div>
+        <h4>Certified Workshops</h4>
+        <p>Walk away with verifiable credentials from 20+ hands-on labs.</p>
+      </div>
+      <div class="feat-item reveal" style="transition-delay:.3s">
+        <div class="feat-icon"><i class="fa-solid fa-camera"></i></div>
+        <h4>Full Recording Pack</h4>
+        <p>Every keynote and breakout professionally recorded and delivered.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Speakers -->
+<section class="speakers-section">
+  <div class="container">
+    <h2 class="section-title reveal">Featured <span class="grad-text">speakers</span></h2>
+    <p class="section-sub reveal">World-class practitioners from the companies and research labs defining the next decade.</p>
+    <div class="speakers-grid">
+      <div class="speaker-card reveal"><div class="speaker-avatar"><div class="av-placeholder">SK</div></div><div class="speaker-name">Sam K.</div><div class="speaker-role">CEO</div><div class="speaker-company">OpenAI</div></div>
+      <div class="speaker-card reveal" style="transition-delay:.07s"><div class="speaker-avatar"><div class="av-placeholder" style="background:linear-gradient(135deg,#22d3ee,#7c5cff)">DA</div></div><div class="speaker-name">Dario A.</div><div class="speaker-role">CEO</div><div class="speaker-company">Anthropic</div></div>
+      <div class="speaker-card reveal" style="transition-delay:.14s"><div class="speaker-avatar"><div class="av-placeholder" style="background:linear-gradient(135deg,#ff4f9d,#7c5cff)">SN</div></div><div class="speaker-name">Sundar N.</div><div class="speaker-role">CEO</div><div class="speaker-company">Google</div></div>
+      <div class="speaker-card reveal" style="transition-delay:.21s"><div class="speaker-avatar"><div class="av-placeholder" style="background:linear-gradient(135deg,#7c5cff,#ff4f9d)">SL</div></div><div class="speaker-name">Sasha L.</div><div class="speaker-role">Research Lead</div><div class="speaker-company">DeepMind</div></div>
+      <div class="speaker-card reveal" style="transition-delay:.28s"><div class="speaker-avatar"><div class="av-placeholder" style="background:linear-gradient(135deg,#22d3ee,#22c55e)">MH</div></div><div class="speaker-name">Maya H.</div><div class="speaker-role">CTO</div><div class="speaker-company">Meta AI</div></div>
+      <div class="speaker-card reveal" style="transition-delay:.35s"><div class="speaker-avatar"><div class="av-placeholder" style="background:linear-gradient(135deg,#f59e0b,#ff4f9d)">RK</div></div><div class="speaker-name">Ravi K.</div><div class="speaker-role">VP Eng</div><div class="speaker-company">NVIDIA</div></div>
+    </div>
+    <div style="text-align:center;margin-top:40px"><a href="#" class="btn btn-ghost reveal">View all 120 speakers <i class="fa-solid fa-arrow-right"></i></a></div>
+  </div>
+</section>
+
+<!-- Schedule -->
+<section>
+  <div class="container">
+    <h2 class="section-title reveal">Conference <span class="grad-text">schedule</span></h2>
+    <p class="section-sub reveal">Three packed days — every hour designed to deliver maximum value.</p>
+    <div class="schedule-tabs reveal">
+      <button class="tab-btn active" onclick="showDay(0,this)">Day 1 — Mar 18</button>
+      <button class="tab-btn" onclick="showDay(1,this)">Day 2 — Mar 19</button>
+      <button class="tab-btn" onclick="showDay(2,this)">Day 3 — Mar 20</button>
+    </div>
+    <div class="schedule-list active reveal" id="day0">
+      <div class="sched-item"><div class="sched-time">09:00 AM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Opening Ceremony & Keynote</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Main Hall A</span><span><i class="fa-solid fa-clock"></i> 90 min</span><span><i class="fa-solid fa-users"></i> All attendees</span></div></div><span class="sched-badge">Keynote</span></div>
+      <div class="sched-item"><div class="sched-time">11:00 AM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">The State of Foundation Models in 2026</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Hall A</span><span><i class="fa-solid fa-clock"></i> 45 min</span><span><i class="fa-solid fa-user"></i> Sam K., OpenAI</span></div></div><span class="sched-badge">Talk</span></div>
+      <div class="sched-item"><div class="sched-time">12:30 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Lunch & Sponsor Expo</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Pavilion</span><span><i class="fa-solid fa-clock"></i> 90 min</span></div></div><span class="sched-badge">Break</span></div>
+      <div class="sched-item"><div class="sched-time">02:00 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Building Safe AI at Scale</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Hall B</span><span><i class="fa-solid fa-clock"></i> 50 min</span><span><i class="fa-solid fa-user"></i> Dario A., Anthropic</span></div></div><span class="sched-badge">Talk</span></div>
+      <div class="sched-item"><div class="sched-time">05:30 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Evening Networking Reception</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Rooftop Lounge</span><span><i class="fa-solid fa-clock"></i> 2 hrs</span></div></div><span class="sched-badge">Social</span></div>
+    </div>
+    <div class="schedule-list" id="day1">
+      <div class="sched-item"><div class="sched-time">09:30 AM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Zero-Knowledge Proofs Deep Dive</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Lab 3</span><span><i class="fa-solid fa-clock"></i> 2 hrs</span><span><i class="fa-solid fa-users"></i> Workshop</span></div></div><span class="sched-badge">Workshop</span></div>
+      <div class="sched-item"><div class="sched-time">11:30 AM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Intent-Based Architecture in Practice</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Hall C</span><span><i class="fa-solid fa-clock"></i> 45 min</span></div></div><span class="sched-badge">Talk</span></div>
+      <div class="sched-item"><div class="sched-time">02:30 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Rollups & L2 Scaling: What's Next</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Lab 3</span><span><i class="fa-solid fa-clock"></i> 90 min</span></div></div><span class="sched-badge">Workshop</span></div>
+      <div class="sched-item"><div class="sched-time">06:00 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Web3 Builders Mixer</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Pavilion Bar</span><span><i class="fa-solid fa-clock"></i> 2 hrs</span></div></div><span class="sched-badge">Social</span></div>
+    </div>
+    <div class="schedule-list" id="day2">
+      <div class="sched-item"><div class="sched-time">10:00 AM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Startup Launchpad — Morning Cohort</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Pavilion</span><span><i class="fa-solid fa-clock"></i> 2 hrs</span><span><i class="fa-solid fa-users"></i> 20 startups</span></div></div><span class="sched-badge">Showcase</span></div>
+      <div class="sched-item"><div class="sched-time">01:00 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Startup Launchpad — Afternoon Cohort</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Pavilion</span><span><i class="fa-solid fa-clock"></i> 2 hrs</span><span><i class="fa-solid fa-users"></i> 20 startups</span></div></div><span class="sched-badge">Showcase</span></div>
+      <div class="sched-item"><div class="sched-time">04:00 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Investor Speed Dating</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Meeting Rooms</span><span><i class="fa-solid fa-clock"></i> 90 min</span></div></div><span class="sched-badge">Networking</span></div>
+      <div class="sched-item"><div class="sched-time">06:30 PM</div><div class="sched-dot"></div><div class="sched-info"><div class="sched-title">Closing Ceremony & Awards</div><div class="sched-meta"><span><i class="fa-solid fa-location-dot"></i> Main Hall A</span><span><i class="fa-solid fa-clock"></i> 90 min</span><span><i class="fa-solid fa-users"></i> All attendees</span></div></div><span class="sched-badge">Keynote</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Venue -->
+<section class="venue-section">
+  <div class="container">
+    <div class="venue-grid">
+      <div class="reveal-left">
+        <div class="venue-img-wrap">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80&fit=crop" alt="Moscone Center San Francisco conference venue" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a1d2e,#2a2d4e)'">
+        </div>
+      </div>
+      <div class="venue-info reveal-right">
+        <div class="venue-badge"><i class="fa-solid fa-location-dot"></i> Venue</div>
+        <h2>Moscone Center,<br/><span class="grad-text">San Francisco</span></h2>
+        <p>The iconic Moscone Center provides 700,000 sq ft of world-class event space in the heart of San Francisco's tech district — steps from the city's best hotels, restaurants, and transit.</p>
+        <div class="venue-features">
+          <div class="venue-feat"><i class="fa-solid fa-building"></i> 12 breakout rooms + 3 main stages</div>
+          <div class="venue-feat"><i class="fa-solid fa-wifi"></i> 10Gbps dedicated conference WiFi</div>
+          <div class="venue-feat"><i class="fa-solid fa-utensils"></i> On-site catering for all 3 days</div>
+          <div class="venue-feat"><i class="fa-solid fa-train"></i> 2 min walk from BART Powell St</div>
+          <div class="venue-feat"><i class="fa-solid fa-wheelchair"></i> Fully accessible facilities</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -302,19 +583,28 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
     <div class="test-wrap reveal">
       <div class="test-track" id="testTrack">
         <div class="test-slide active">
+          <div class="test-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
           <div class="test-avatar">AK</div>
           <p>"Easily the most thoughtfully programmed conference I've been to in a decade. Every conversation mattered."</p>
-          <div class="test-name">Aria Kapoor</div><div class="test-role">VP Engineering, Linear</div>
+          <div class="test-name">Aria Kapoor</div>
+          <div class="test-role">VP Engineering, Linear</div>
+          <div class="test-stars">★★★★★</div>
         </div>
         <div class="test-slide">
+          <div class="test-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
           <div class="test-avatar">MR</div>
           <p>"NEXUS doesn't waste your time. The signal-to-noise ratio is higher than any other tech event."</p>
-          <div class="test-name">Marcus Reyes</div><div class="test-role">Founder, Vector Labs</div>
+          <div class="test-name">Marcus Reyes</div>
+          <div class="test-role">Founder, Vector Labs</div>
+          <div class="test-stars">★★★★★</div>
         </div>
         <div class="test-slide">
+          <div class="test-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
           <div class="test-avatar">SO</div>
           <p>"I came for the talks, stayed for the people. Already booked my pass for next year."</p>
-          <div class="test-name">Sana Okafor</div><div class="test-role">Principal Designer, Figma</div>
+          <div class="test-name">Sana Okafor</div>
+          <div class="test-role">Principal Designer, Figma</div>
+          <div class="test-stars">★★★★★</div>
         </div>
       </div>
       <div class="test-dots" id="testDots"></div>
@@ -327,15 +617,82 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
   <div class="container">
     <h2 class="section-title reveal">Moments from <span class="grad-text">2025</span></h2>
     <p class="section-sub reveal">A glimpse at the energy that defines NEXUS.</p>
-    <div class="gallery reveal">
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-microphone-lines"></i></div></div>
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-people-group"></i></div></div>
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-display"></i></div></div>
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-champagne-glasses"></i></div></div>
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-laptop-code"></i></div></div>
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-handshake"></i></div></div>
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-camera-retro"></i></div></div>
-      <div class="gal-item"><div class="ph"><i class="fa-solid fa-music"></i></div></div>
+    <div class="gallery-grid reveal">
+
+      <div class="gal-item wide tall">
+        <div class="gal-inner">
+          <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80&fit=crop" alt="Conference keynote stage" loading="lazy" onerror="this.style.display='none'">
+          <div class="ph" style="display:none"><i class="fa-solid fa-microphone-lines ph-icon"></i><span class="ph-label">Opening Keynote</span></div>
+        </div>
+        <div class="gal-overlay"><span>Opening Keynote</span></div>
+      </div>
+
+      <div class="gal-item">
+        <div class="gal-inner">
+          <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=400&q=80&fit=crop" alt="Tech networking event" loading="lazy" onerror="this.style.display='none'">
+          <div class="ph" style="display:none"><i class="fa-solid fa-people-group ph-icon"></i><span class="ph-label">Networking</span></div>
+        </div>
+        <div class="gal-overlay"><span>Networking</span></div>
+      </div>
+
+      <div class="gal-item">
+        <div class="gal-inner">
+          <img src="https://images.unsplash.com/photo-1558403194-611308249627?w=400&q=80&fit=crop" alt="Workshop coding session" loading="lazy" onerror="this.style.display='none'">
+          <div class="ph" style="display:none"><i class="fa-solid fa-laptop-code ph-icon"></i><span class="ph-label">Workshops</span></div>
+        </div>
+        <div class="gal-overlay"><span>Workshops</span></div>
+      </div>
+
+      <div class="gal-item">
+        <div class="gal-inner">
+          <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?w=400&q=80&fit=crop" alt="Panel discussion stage" loading="lazy" onerror="this.style.display='none'">
+          <div class="ph" style="display:none"><i class="fa-solid fa-comments ph-icon"></i><span class="ph-label">Panel Talks</span></div>
+        </div>
+        <div class="gal-overlay"><span>Panel Talks</span></div>
+      </div>
+
+      <div class="gal-item">
+        <div class="gal-inner">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=400&q=80&fit=crop" alt="After party social event" loading="lazy" onerror="this.style.display='none'">
+          <div class="ph" style="display:none"><i class="fa-solid fa-champagne-glasses ph-icon"></i><span class="ph-label">Evening Social</span></div>
+        </div>
+        <div class="gal-overlay"><span>Evening Social</span></div>
+      </div>
+
+      <div class="gal-item wide">
+        <div class="gal-inner">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80&fit=crop" alt="Large conference audience" loading="lazy" onerror="this.style.display='none'">
+          <div class="ph" style="display:none"><i class="fa-solid fa-display ph-icon"></i><span class="ph-label">Main Stage</span></div>
+        </div>
+        <div class="gal-overlay"><span>Main Stage</span></div>
+      </div>
+
+      <div class="gal-item">
+        <div class="gal-inner">
+          <img src="https://images.unsplash.com/photo-1520333789090-1afc82db536a?w=400&q=80&fit=crop" alt="Startup demo pitching" loading="lazy" onerror="this.style.display='none'">
+          <div class="ph" style="display:none"><i class="fa-solid fa-rocket ph-icon"></i><span class="ph-label">Startup Demos</span></div>
+        </div>
+        <div class="gal-overlay"><span>Startup Demos</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Sponsors -->
+<section class="sponsors-section">
+  <div class="container">
+    <h2 class="section-title reveal" style="font-size:1.6rem">Trusted by world-class <span class="grad-text">sponsors</span></h2>
+    <p class="section-sub reveal" style="margin-bottom:40px">The companies building tomorrow are backing NEXUS 2026.</p>
+    <div class="sponsors-row reveal">
+      <div class="sponsor-item"><span>NVIDIA</span></div>
+      <div class="sponsor-item"><span>Google</span></div>
+      <div class="sponsor-item"><span>Microsoft</span></div>
+      <div class="sponsor-item"><span>Anthropic</span></div>
+      <div class="sponsor-item"><span>Stripe</span></div>
+      <div class="sponsor-item"><span>Vercel</span></div>
+      <div class="sponsor-item"><span>Figma</span></div>
+      <div class="sponsor-item"><span>Linear</span></div>
     </div>
   </div>
 </section>
@@ -354,19 +711,14 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
   </div>
 </section>
 
-<!-- Footer -->
+<!-- Footer (unchanged) -->
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col">
-        <!-- <div class="logo" style="margin-bottom:16px"><span class="logo-dot"></span> NEXUS<span class="grad-text">26</span></div> -->
-         <a class="nav-logo" href="index.html">
-          <!-- LOGO IMAGE -->
-          <img 
-            src="./stackly_blue_color_logo.png" 
-            alt="CareFirst Logo"
-            class="logo-img">
-            </a>
+        <a class="nav-logo" href="index.html">
+          <img src="./stackly_blue_color_logo.png" alt="CareFirst Logo" class="logo-img">
+        </a>
         <p>The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
         <div class="socials">
           <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -402,9 +754,13 @@ window.addEventListener('scroll',()=>{
 toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 /* ===== Hamburger ===== */
-const ham=document.getElementById('ham'),nl=document.getElementById('navLinks');
-ham.onclick=()=>nl.classList.toggle('open');
-nl.querySelectorAll('a').forEach(a=>a.onclick=()=>nl.classList.remove('open'));
+const ham=document.getElementById('ham'),nl=document.getElementById('navLinks'),navClose=document.getElementById('navClose'),navOverlay=document.getElementById('navOverlay');
+function openNav(){nl.classList.add('open');navOverlay.classList.add('open');ham.innerHTML='<i class="fa-solid fa-xmark"></i>';document.body.style.overflow='hidden'}
+function closeNav(){nl.classList.remove('open');navOverlay.classList.remove('open');ham.innerHTML='<i class="fa-solid fa-bars"></i>';document.body.style.overflow=''}
+ham.onclick=()=>nl.classList.contains('open')?closeNav():openNav();
+navClose.onclick=closeNav;
+navOverlay.onclick=closeNav;
+nl.querySelectorAll('a').forEach(a=>a.onclick=closeNav);
 
 /* ===== Theme toggle ===== */
 const tb=document.getElementById('themeBtn');
@@ -413,8 +769,8 @@ if(saved==='light'){document.body.classList.add('light');tb.innerHTML='<i class=
 tb.onclick=()=>{document.body.classList.toggle('light');const l=document.body.classList.contains('light');localStorage.setItem('theme',l?'light':'dark');tb.innerHTML=l?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'};
 
 /* ===== Reveal on scroll ===== */
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
 
 /* ===== Counters ===== */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{
@@ -449,6 +805,24 @@ const slides=document.querySelectorAll('.test-slide'),dots=document.getElementBy
 slides.forEach((_,i)=>{const b=document.createElement('button');b.className='test-dot'+(i===0?' active':'');b.onclick=()=>go(i);dots.appendChild(b)});
 let idx=0;function go(n){slides[idx].classList.remove('active');dots.children[idx].classList.remove('active');idx=n;slides[idx].classList.add('active');dots.children[idx].classList.add('active')}
 setInterval(()=>go((idx+1)%slides.length),5500);
+
+/* ===== Schedule tabs ===== */
+function showDay(n,btn){
+  document.querySelectorAll('.schedule-list').forEach(l=>l.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('day'+n).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ===== Mobile overflow guard ===== */
+// Disable translateX reveal animations on narrow screens to prevent scroll bleed
+if(window.innerWidth<=900){
+  document.querySelectorAll('.reveal-left,.reveal-right').forEach(el=>{
+    el.classList.remove('reveal-left','reveal-right');
+    el.classList.add('reveal');
+  });
+}
+
 </script>
 </body>
 </html>
