@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FAQ — Stackly 2026</title>
+<meta name="description" content="Frequently asked questions about Stackly 2026 — tickets, schedule, venue, account, and more."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+/* ===== Inherited Base & Theme ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06070d;--bg-2:#0b0d18;--surface:rgba(255,255,255,.04);
+  --text:#e9ecf5;--muted:#8c93a8;--border:rgba(255,255,255,.08);
+  --primary:#7c5cff;--accent:#22d3ee;--pink:#ff4f9d;
+  --grad:linear-gradient(135deg,#7c5cff 0%,#22d3ee 50%,#ff4f9d 100%);
+  --glow:0 0 40px rgba(124,92,255,.45);
+  --r:18px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;width:100%;max-width:100vw;position:relative}
+body.light{--bg:#f5f6fb;--bg-2:#ffffff;--surface:rgba(0,0,0,.04);--text:#0b0d18;--muted:#555a6a;--border:rgba(0,0,0,.08)}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+section{padding:100px 0;position:relative}
+.section-title{font-size:clamp(2rem,4vw,3.2rem);text-align:center;margin-bottom:14px}
+.section-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 60px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ===== Scroll progress ===== */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1000;transition:width .1s}
+
+/* ===== Navbar ===== */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.3s;backdrop-filter:blur(0)}
+.nav.scrolled{background:rgba(6,7,13,.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 0}
+body.light .nav.scrolled{background:rgba(255,255,255,.7)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px}
+.logo-dot{width:12px;height:12px;border-radius:50%;background:var(--grad);box-shadow:var(--glow)}
+.nav-links-list{display:flex;gap:36px;list-style:none}
+.nav-links-list a{position:relative;font-size:.95rem;color:var(--muted);transition:.3s}
+.nav-links-list a:hover,.nav-links-list a.active{color:var(--text)}
+.nav-links-list a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--grad);transition:.3s}
+.nav-links-list a:hover::after,.nav-links-list a.active::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.theme-toggle{background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);cursor:pointer;transition:.3s}
+.theme-toggle:hover{transform:rotate(20deg);border-color:var(--primary)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s;text-decoration:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(124,92,255,.7)}
+.btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--primary)}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.4rem;cursor:pointer;padding:4px;flex-shrink:0}
+.nav-drawer{display:flex;align-items:center}
+.nav-close{display:none;position:absolute;top:20px;right:20px;background:var(--surface);border:1px solid var(--border);width:44px;height:44px;border-radius:50%;place-items:center;color:var(--text);cursor:pointer;font-size:1.2rem;transition:.3s;z-index:10;flex-shrink:0}
+.nav-close:hover{background:var(--primary);border-color:var(--primary);color:#fff;transform:rotate(90deg)}
+.nav-overlay{visibility:hidden;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;backdrop-filter:blur(4px);opacity:0;transition:opacity .3s,visibility .3s}
+.nav-overlay.open{visibility:visible;opacity:1}
+@media(max-width:900px){
+  .nav-drawer{position:fixed;top:0;right:-100%;width:80%;max-width:340px;height:100vh;background:var(--bg-2);flex-direction:column;align-items:flex-start;padding:80px 30px 40px;transition:.4s cubic-bezier(.4,0,.2,1);border-left:1px solid var(--border);overflow-y:auto;z-index:101}
+  .nav-drawer.open{right:0;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+  .nav-links-list{flex-direction:column;gap:24px}
+  .nav-links-list a{font-size:1.1rem}
+  .nav-close{display:grid}
+  .hamburger{display:block}
+}
+.logo-img{width:110px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:5px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+
+/* ===== Reveal ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal-left.in{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal-right.in{opacity:1;transform:translateX(0)}
+
+/* ===== Back to top ===== */
+#toTop{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:var(--grad);color:#fff;border:none;cursor:pointer;display:grid;place-items:center;font-size:1.1rem;box-shadow:var(--glow);opacity:0;visibility:hidden;transition:.3s;z-index:99}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{transform:translateY(-4px)}
+
+/* ===== Footer ===== */
+footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 30px;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:40px}
+.foot-col h4{font-size:1rem;margin-bottom:18px;text-transform:uppercase;letter-spacing:.1em}
+.foot-col p,.foot-col a{color:var(--muted);font-size:.92rem;display:block;margin-bottom:10px;transition:.3s}
+.foot-col a:hover{color:var(--text);transform:translateX(4px)}
+.socials{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.socials a{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);transition:.3s;margin:0}
+.socials a:hover{background:var(--grad);color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:var(--glow);border-color:transparent}
+.foot-bot{border-top:1px solid var(--border);padding-top:24px;text-align:center;color:var(--muted);font-size:.88rem}
+
+/* ===== Orbs ===== */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;animation:float 12s ease-in-out infinite;pointer-events:none}
+.orb-1{width:min(480px,100vw);height:min(480px,100vw);background:var(--primary);top:-120px;left:-100px}
+.orb-2{width:min(380px,80vw);height:min(380px,80vw);background:var(--accent);bottom:-80px;right:-80px;animation-delay:-4s}
+.orb-3{width:min(300px,70vw);height:min(300px,70vw);background:var(--pink);top:40%;left:40%;animation-delay:-8s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-40px)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+
+/* ===== FAQ Hero ===== */
+.faq-hero{min-height:60vh;display:flex;align-items:center;padding-top:120px;padding-bottom:60px;position:relative;overflow:hidden}
+.faq-hero-bg{position:absolute;inset:0;z-index:0}
+.faq-hero-bg .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at center,black 30%,transparent 70%);opacity:.4}
+.faq-hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(6,7,13,.1) 0%,rgba(6,7,13,.7) 100%);z-index:1}
+.faq-hero-content{position:relative;z-index:2;text-align:center;max-width:780px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:999px;font-size:.85rem;color:var(--muted);margin-bottom:24px;backdrop-filter:blur(10px)}
+.hero-badge .dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+.faq-hero h1{font-size:clamp(2.5rem,6vw,4.8rem);margin-bottom:20px}
+.faq-hero p{color:var(--muted);font-size:1.1rem;max-width:580px;margin:0 auto 40px}
+
+/* ===== Search Bar ===== */
+.search-wrap{max-width:560px;margin:0 auto;position:relative}
+.search-input{width:100%;padding:18px 60px 18px 24px;background:var(--surface);border:1px solid var(--border);border-radius:999px;color:var(--text);font-family:'Sora',sans-serif;font-size:1rem;outline:none;transition:.4s;backdrop-filter:blur(20px)}
+.search-input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,92,255,.18),var(--glow);background:rgba(124,92,255,.05)}
+.search-input::placeholder{color:var(--muted)}
+.search-icon{position:absolute;right:22px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.1rem;pointer-events:none;transition:.3s}
+.search-input:focus+.search-icon{color:var(--primary)}
+.search-count{text-align:center;margin-top:14px;font-size:.88rem;color:var(--muted);min-height:22px;transition:.3s}
+
+/* ===== FAQ Categories Nav ===== */
+.faq-cats{padding:0 0 80px}
+.cat-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.cat-pill{padding:10px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.88rem;cursor:pointer;transition:.35s;font-family:'Sora',sans-serif;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.cat-pill i{font-size:.85rem}
+.cat-pill.active,.cat-pill:hover{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+
+/* ===== FAQ Group ===== */
+.faq-group{display:none;flex-direction:column;gap:14px;max-width:860px;margin:0 auto}
+.faq-group.visible{display:flex}
+
+/* All items shown when searching */
+.faq-group.search-mode{display:flex}
+
+/* ===== Accordion Card ===== */
+.acc-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.4s cubic-bezier(.2,.8,.2,1);position:relative}
+.acc-card::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.4s;z-index:0;pointer-events:none}
+.acc-card:hover{border-color:rgba(124,92,255,.3);transform:translateY(-3px);box-shadow:0 20px 50px -15px rgba(124,92,255,.2)}
+.acc-card.open{border-color:rgba(124,92,255,.55);box-shadow:0 0 0 1px rgba(124,92,255,.2),0 20px 60px -15px rgba(124,92,255,.3)}
+.acc-card.open::before{opacity:.04}
+.acc-card.hidden-by-search{display:none}
+.acc-header{display:flex;align-items:center;gap:16px;padding:22px 26px;cursor:pointer;position:relative;z-index:1;user-select:none}
+.acc-header:hover .acc-icon{background:rgba(124,92,255,.2);border-color:rgba(124,92,255,.4)}
+.acc-q-num{min-width:34px;height:34px;border-radius:10px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.2);display:grid;place-items:center;font-size:.78rem;font-weight:700;color:var(--primary);font-family:'Space Grotesk',sans-serif;flex-shrink:0;transition:.3s}
+.acc-card.open .acc-q-num{background:rgba(124,92,255,.25);border-color:var(--primary);box-shadow:0 0 14px rgba(124,92,255,.35)}
+.acc-q{flex:1;font-size:1rem;font-weight:600;font-family:'Space Grotesk',sans-serif;color:var(--text);transition:.3s}
+.acc-card.open .acc-q{color:var(--text)}
+.acc-icon{width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);flex-shrink:0;transition:.4s cubic-bezier(.4,0,.2,1)}
+.acc-icon i{font-size:.9rem;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.acc-card.open .acc-icon{background:rgba(124,92,255,.15);border-color:rgba(124,92,255,.4);color:var(--primary)}
+.acc-card.open .acc-icon i{transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+.acc-body-inner{padding:0 26px 24px 76px;color:var(--muted);font-size:.95rem;line-height:1.8;position:relative;z-index:1}
+.acc-body-inner a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.acc-body-inner strong{color:var(--text)}
+.acc-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:600;background:rgba(34,211,238,.1);color:var(--accent);border:1px solid rgba(34,211,238,.2);margin-bottom:10px;letter-spacing:.05em}
+
+/* ===== Stats row ===== */
+.faq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;max-width:860px;margin:0 auto 70px;padding:0 0 0}
+.faq-stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;transition:.4s}
+.faq-stat:hover{border-color:rgba(124,92,255,.3);transform:translateY(-4px)}
+.faq-stat-num{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.faq-stat-lbl{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin-top:6px}
+
+/* ===== Support CTA Section ===== */
+.support-section{background:var(--bg-2);border-top:1px solid var(--border)}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-bottom:60px}
+.support-card{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:34px 28px;text-align:center;transition:.5s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;cursor:pointer}
+.support-card::before{content:"";position:absolute;inset:0;opacity:0;transition:.4s;z-index:0}
+.support-card:nth-child(1)::before{background:linear-gradient(135deg,rgba(124,92,255,.12),rgba(34,211,238,.06))}
+.support-card:nth-child(2)::before{background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(255,79,157,.06))}
+.support-card:nth-child(3)::before{background:linear-gradient(135deg,rgba(255,79,157,.12),rgba(124,92,255,.06))}
+.support-card:hover{transform:translateY(-10px) scale(1.01);border-color:rgba(124,92,255,.45);box-shadow:0 30px 70px -20px rgba(124,92,255,.3)}
+.support-card:hover::before{opacity:1}
+.support-card>*{position:relative;z-index:1}
+.support-icon{width:70px;height:70px;border-radius:20px;margin:0 auto 20px;display:grid;place-items:center;font-size:1.8rem;transition:.4s}
+.support-card:nth-child(1) .support-icon{background:rgba(124,92,255,.12);color:var(--primary);border:1px solid rgba(124,92,255,.2)}
+.support-card:nth-child(2) .support-icon{background:rgba(34,211,238,.12);color:var(--accent);border:1px solid rgba(34,211,238,.2)}
+.support-card:nth-child(3) .support-icon{background:rgba(255,79,157,.12);color:var(--pink);border:1px solid rgba(255,79,157,.2)}
+.support-card:hover .support-icon{transform:scale(1.1) rotate(-5deg)}
+.support-card h3{font-size:1.15rem;margin-bottom:10px}
+.support-card p{color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:22px}
+.support-card .btn{width:100%;justify-content:center}
+.support-cta-wrap{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden;max-width:760px;margin:0 auto}
+.support-cta-wrap::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.05;z-index:0}
+.support-cta-wrap::after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--accent);filter:blur(120px);opacity:.06;bottom:-100px;left:-100px;pointer-events:none}
+.support-cta-wrap>*{position:relative;z-index:1}
+.support-cta-wrap h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:14px}
+.support-cta-wrap p{color:var(--muted);max-width:480px;margin:0 auto 28px;font-size:1rem}
+.support-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ===== No results ===== */
+.no-results{text-align:center;padding:60px 20px;display:none}
+.no-results.show{display:block}
+.no-results-icon{font-size:3rem;margin-bottom:16px;opacity:.3}
+.no-results h3{font-size:1.4rem;margin-bottom:10px}
+.no-results p{color:var(--muted)}
+
+/* ===== Quick Tips Banner ===== */
+.tips-banner{background:rgba(124,92,255,.07);border:1px solid rgba(124,92,255,.18);border-radius:16px;padding:20px 28px;display:flex;align-items:center;gap:16px;max-width:860px;margin:0 auto 50px;backdrop-filter:blur(10px)}
+.tips-banner i{font-size:1.3rem;color:var(--primary);flex-shrink:0}
+.tips-banner p{color:var(--muted);font-size:.92rem;margin:0}
+.tips-banner strong{color:var(--text)}
+
+/* ===== Responsive ===== */
+section,header,footer,.support-section{max-width:100%;overflow:hidden}
+
+@media(max-width:900px){
+  section{padding:70px 0}
+  .reveal-left,.reveal-right{transform:translateY(30px)}
+  .reveal-left.in,.reveal-right.in{transform:translateY(0)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .foot-grid{grid-template-columns:1fr}
+  .faq-hero{min-height:55vh}
+  .acc-body-inner{padding:0 20px 20px 20px}
+  .acc-header{padding:18px 18px}
+  .acc-q-num{display:none}
+  .support-cta-wrap{padding:36px 20px}
+  .tips-banner{flex-direction:column;text-align:center}
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding:9px 14px;font-size:.82rem}
+  .support-cta-btns{flex-direction:column;align-items:center}
+  .support-cta-btns .btn{width:100%;max-width:300px;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- Mobile nav overlay -->
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- Navbar -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="nav-logo" href="index.html">
+      <img src="./assets/stackly-logo.webp" alt="Stackly Logo" class="logo-img">
+    </a>
+    <div class="nav-drawer" id="navLinks">
+      <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+      <ul class="nav-links-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="faq.html" class="active">Faq</a></li>
+      </ul>
+    </div>
+    <div class="nav-cta">
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+      <a href="signup.html" class="btn btn-primary">Sign up</a>
+      <button class="hamburger" id="ham" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== FAQ HERO ===== -->
+<header class="faq-hero">
+  <div class="faq-hero-bg">
+    <div class="grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container faq-hero-content">
+    <div class="hero-badge reveal"><span class="dot"></span> Help Center &amp; FAQ</div>
+    <h1 class="reveal" style="transition-delay:.1s">Got <span class="grad-text">questions?</span><br/>We've got answers.</h1>
+    <p class="reveal" style="transition-delay:.2s">Everything you need to know about Stackly 2026 — tickets, sessions, venue, accounts, and more. Can't find it? Our team is here 24/7.</p>
+    <div class="search-wrap reveal" style="transition-delay:.3s">
+      <input type="text" class="search-input" id="faqSearch" placeholder="Search 80+ questions… e.g. &quot;refund&quot; or &quot;ticket&quot;">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+    </div>
+    <div class="search-count" id="searchCount"></div>
+  </div>
+</header>
+
+<!-- ===== FAQ SECTION ===== -->
+<section class="faq-cats">
+  <div class="container">
+
+    <!-- Stats -->
+    <div class="faq-stats">
+      <div class="faq-stat reveal"><div class="faq-stat-num">80+</div><div class="faq-stat-lbl">Questions Answered</div></div>
+      <div class="faq-stat reveal" style="transition-delay:.08s"><div class="faq-stat-num">8</div><div class="faq-stat-lbl">Categories</div></div>
+      <div class="faq-stat reveal" style="transition-delay:.16s"><div class="faq-stat-num">24/7</div><div class="faq-stat-lbl">Support Available</div></div>
+      <div class="faq-stat reveal" style="transition-delay:.24s"><div class="faq-stat-num">&lt;2h</div><div class="faq-stat-lbl">Avg Response Time</div></div>
+    </div>
+
+    <!-- Tips banner -->
+    <div class="tips-banner reveal">
+      <i class="fa-solid fa-lightbulb"></i>
+      <p><strong>Pro tip:</strong> Use the search bar above to instantly filter questions, or browse by category below. Most attendees find answers within 30 seconds.</p>
+    </div>
+
+    <!-- Category pills -->
+    <div class="cat-pills reveal" id="catPills">
+      <button class="cat-pill active" data-cat="all"><i class="fa-solid fa-border-all"></i> All</button>
+      <button class="cat-pill" data-cat="general"><i class="fa-solid fa-circle-info"></i> General</button>
+      <button class="cat-pill" data-cat="tickets"><i class="fa-solid fa-ticket"></i> Tickets &amp; Passes</button>
+      <button class="cat-pill" data-cat="access"><i class="fa-solid fa-door-open"></i> Event Access</button>
+      <button class="cat-pill" data-cat="account"><i class="fa-solid fa-user-circle"></i> Account &amp; Login</button>
+      <button class="cat-pill" data-cat="schedule"><i class="fa-solid fa-calendar-days"></i> Schedule</button>
+      <button class="cat-pill" data-cat="payments"><i class="fa-solid fa-credit-card"></i> Payments &amp; Refunds</button>
+      <button class="cat-pill" data-cat="technical"><i class="fa-solid fa-screwdriver-wrench"></i> Technical</button>
+      <button class="cat-pill" data-cat="admin"><i class="fa-solid fa-shield-halved"></i> Admin Dashboard</button>
+    </div>
+
+    <!-- No results -->
+    <div class="no-results" id="noResults">
+      <div class="no-results-icon"><i class="fa-solid fa-face-meh"></i></div>
+      <h3>No matching questions found</h3>
+      <p>Try different keywords or <a href="contact.html" style="color:var(--accent)">contact our support team</a> directly.</p>
+    </div>
+
+    <!-- ===== GENERAL ===== -->
+    <div class="faq-group visible" id="grp-all" data-cat="all">
+
+      <!-- GENERAL -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:20px" data-section="general">
+        <i class="fa-solid fa-circle-info" style="color:var(--primary);margin-right:8px"></i>General Questions
+      </h3>
+
+      <div class="acc-card reveal" data-cat="general">
+        <div class="acc-header">
+          <div class="acc-q-num">01</div>
+          <div class="acc-q">What is Stackly 2026?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> General</span>
+            <p>Stackly 2026 is the world's premier tech conference, bringing together <strong>8,500+ builders, designers, and leaders</strong> over three days — March 18–20, 2026 — at the Moscone Center, San Francisco. It features 120+ speakers, 60+ sessions across AI, Web3, and emerging platforms, plus workshops, networking events, and the Startup Launchpad showcase.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="general">
+        <div class="acc-header">
+          <div class="acc-q-num">02</div>
+          <div class="acc-q">Is Stackly 2026 available online or only in-person?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> General</span>
+            <p>Stackly 2026 offers <strong>hybrid access</strong>. You can attend in person at the Moscone Center or join virtually via our live-streaming platform. Every session is recorded and made available on-demand for all ticket holders within 48 hours after each day ends.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="general">
+        <div class="acc-header">
+          <div class="acc-q-num">03</div>
+          <div class="acc-q">Who should attend Stackly 2026?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> General</span>
+            <p>Stackly is designed for <strong>software engineers, AI researchers, startup founders, product managers, designers, investors, and tech enthusiasts</strong> from around the world. Whether you're a seasoned CTO or just launching your first product, there's content and community tailored for every stage of your journey.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="general">
+        <div class="acc-header">
+          <div class="acc-q-num">04</div>
+          <div class="acc-q">How is Stackly 2026 different from last year's event?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> General</span>
+            <p>Stackly 2026 is <strong>40% larger</strong> than 2025, featuring a brand-new Startup Launchpad Pavilion, expanded AI-matched networking lounges, an additional main stage, 3× more hands-on labs, and 20 new certified workshop tracks. We've also introduced the <strong>Stackly Research Forum</strong> — a dedicated track for cutting-edge academic presentations.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TICKETS & PASSES -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:30px" data-section="tickets">
+        <i class="fa-solid fa-ticket" style="color:var(--accent);margin-right:8px"></i>Tickets &amp; Passes
+      </h3>
+
+      <div class="acc-card reveal" data-cat="tickets">
+        <div class="acc-header">
+          <div class="acc-q-num">05</div>
+          <div class="acc-q">What ticket tiers are available for Stackly 2026?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Tickets</span>
+            <p>We offer four tiers: <strong>Virtual</strong> (live streams + recordings), <strong>Explorer</strong> (in-person general admission), <strong>Builder</strong> (in-person + workshop access + networking priority), and <strong>VIP</strong> (all-access including speaker dinners, front-row seating, and a personal concierge). Visit the <a href="signup.html">sign-up page</a> for current pricing and early-bird discounts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="tickets">
+        <div class="acc-header">
+          <div class="acc-q-num">06</div>
+          <div class="acc-q">Can I purchase a single-day pass instead of the full conference?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Tickets</span>
+            <p>Yes. Single-day passes are available for Day 1 (AI Frontier), Day 2 (Web3 Workshops), or Day 3 (Startup Launchpad). Single-day passes give full access to all sessions on that day but do not include workshop certification or the VIP dinner. You can upgrade to a multi-day pass at any time before the event.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="tickets">
+        <div class="acc-header">
+          <div class="acc-q-num">07</div>
+          <div class="acc-q">Are there group or student discounts?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Tickets</span>
+            <p>Absolutely. <strong>Groups of 5+</strong> receive a 15% discount, and groups of 10+ receive 25% off. Students with a valid university email get 50% off the Explorer tier. Nonprofits and community organisers may apply for our Diversity Scholarship programme — up to 200 fully-sponsored passes are available. Apply at <a href="#">stackly.com/scholarships</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="tickets">
+        <div class="acc-header">
+          <div class="acc-q-num">08</div>
+          <div class="acc-q">How do I transfer my ticket to someone else?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Tickets</span>
+            <p>Ticket transfers are allowed up to <strong>7 days before the event</strong>. Log into your dashboard, go to <em>My Tickets → Transfer</em>, enter the recipient's email address, and confirm. The new holder will receive a fresh QR-code badge via email. VIP passes may not be transferred without contacting our events team directly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- EVENT ACCESS -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:30px" data-section="access">
+        <i class="fa-solid fa-door-open" style="color:var(--pink);margin-right:8px"></i>Event Access
+      </h3>
+
+      <div class="acc-card reveal" data-cat="access">
+        <div class="acc-header">
+          <div class="acc-q-num">09</div>
+          <div class="acc-q">How do I check in on the day of the event?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Access</span>
+            <p>Check-in opens at <strong>8:00 AM on March 18</strong> at the Moscone Center North entrance. Present your QR-code badge (available in the Stackly app or your confirmation email) at any of the 20 self-service kiosks or staffed counters. Express lanes are available for Builder and VIP holders. Average check-in time is under 90 seconds.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="access">
+        <div class="acc-header">
+          <div class="acc-q-num">10</div>
+          <div class="acc-q">Can I bring a guest or "+1" to the event?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Access</span>
+            <p>Every attendee must hold their own individual ticket. Guests and "+1s" are not permitted without a separate valid ticket. This applies to all areas including the main stage, workshops, and evening socials. Children under 12 accompanying a parent may attend the Pavilion area only with prior approval — email <a href="mailto:access@stackly.com">access@stackly.com</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="access">
+        <div class="acc-header">
+          <div class="acc-q-num">11</div>
+          <div class="acc-q">Is the venue fully accessible for people with disabilities?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Access</span>
+            <p>Yes. The Moscone Center is fully ADA-compliant, featuring wheelchair-accessible entrances, elevators to all floors, reserved seating in all rooms, accessible restrooms, and an on-site accessibility concierge. Live captioning (ASL) is provided for all main-stage keynotes. To request additional accommodations, contact <a href="mailto:accessibility@stackly.com">accessibility@stackly.com</a> at least 2 weeks before the event.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOUNT & LOGIN -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:30px" data-section="account">
+        <i class="fa-solid fa-user-circle" style="color:var(--primary);margin-right:8px"></i>Account &amp; Login
+      </h3>
+
+      <div class="acc-card reveal" data-cat="account">
+        <div class="acc-header">
+          <div class="acc-q-num">12</div>
+          <div class="acc-q">How do I create a Stackly account?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Account</span>
+            <p>Visit <a href="signup.html">stackly.com/signup</a> and enter your name, work email, and a secure password. You'll receive a <strong>6-digit verification code</strong> in your inbox — enter it to activate your account. You can also sign up instantly using Google, GitHub, or LinkedIn OAuth. Account creation takes under 60 seconds.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="account">
+        <div class="acc-header">
+          <div class="acc-q-num">13</div>
+          <div class="acc-q">I forgot my password. How do I reset it?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Account</span>
+            <p>On the <a href="login.html">login page</a>, click <em>"Forgot password?"</em> and enter your registered email. You'll receive a secure reset link valid for <strong>15 minutes</strong>. Click the link, choose a new password (min. 10 characters, one uppercase, one number), and you're back in. If the email doesn't arrive within 5 minutes, check your spam folder or contact <a href="mailto:support@stackly.com">support@stackly.com</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="account">
+        <div class="acc-header">
+          <div class="acc-q-num">14</div>
+          <div class="acc-q">Can I use one account to manage multiple tickets?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Account</span>
+            <p>Yes. A single account can hold up to <strong>25 tickets</strong>, making it easy for team leads or event coordinators to manage passes for their group. Each ticket generates its own unique QR code and attendee profile. Navigate to <em>Dashboard → My Team Passes</em> to assign, reassign, or transfer passes to colleagues.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="account">
+        <div class="acc-header">
+          <div class="acc-q-num">15</div>
+          <div class="acc-q">How do I enable two-factor authentication (2FA)?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Account</span>
+            <p>Go to <em>Account Settings → Security → Two-Factor Authentication</em> and click <em>Enable</em>. Scan the QR code with an authenticator app (Google Authenticator, Authy, or 1Password), enter the 6-digit code to confirm, and save your recovery codes in a safe place. 2FA is <strong>strongly recommended</strong> for all accounts and required for Admin access.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHEDULE & SESSIONS -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:30px" data-section="schedule">
+        <i class="fa-solid fa-calendar-days" style="color:var(--accent);margin-right:8px"></i>Schedule &amp; Sessions
+      </h3>
+
+      <div class="acc-card reveal" data-cat="schedule">
+        <div class="acc-header">
+          <div class="acc-q-num">16</div>
+          <div class="acc-q">When will the full schedule be published?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Schedule</span>
+            <p>The <strong>full agenda</strong> is published 60 days before the event (January 17, 2026). A teaser schedule with keynote speakers and track themes is available now on the conference website. Subscribe to our newsletter to get an instant notification the moment the schedule goes live.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="schedule">
+        <div class="acc-header">
+          <div class="acc-q-num">17</div>
+          <div class="acc-q">Can I save sessions to a personal agenda?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Schedule</span>
+            <p>Yes. Once logged in, open any session in the schedule and click the <strong>bookmark icon</strong> to save it to your personal agenda. Your agenda syncs across the web app and mobile app in real time. You can also export your agenda to Google Calendar, Outlook, or iCal with one click from <em>Dashboard → My Agenda → Export</em>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="schedule">
+        <div class="acc-header">
+          <div class="acc-q-num">18</div>
+          <div class="acc-q">Are workshop seats limited? How do I reserve a spot?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Schedule</span>
+            <p>Workshop seats are <strong>capped at 300 per session</strong> and are allocated on a first-come, first-served basis. Builder and VIP pass holders get a <strong>48-hour priority booking window</strong> before general registration opens. Reserve your workshops from <em>Dashboard → My Sessions → Book Workshop</em>. Waitlists activate once a session fills — you'll be notified instantly if a spot opens.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="schedule">
+        <div class="acc-header">
+          <div class="acc-q-num">19</div>
+          <div class="acc-q">Will sessions be recorded and available after the event?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Schedule</span>
+            <p>All main-stage keynotes and breakout talks are professionally recorded and released to ticket holders within <strong>48 hours</strong> after each conference day. Recordings are available in your dashboard for 12 months post-event. Hands-on workshop recordings are available exclusively to Builder and VIP ticket holders. Virtual-only attendees receive the same recording access as in-person attendees.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS & REFUNDS -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:30px" data-section="payments">
+        <i class="fa-solid fa-credit-card" style="color:var(--pink);margin-right:8px"></i>Payments &amp; Refunds
+      </h3>
+
+      <div class="acc-card reveal" data-cat="payments">
+        <div class="acc-header">
+          <div class="acc-q-num">20</div>
+          <div class="acc-q">What payment methods are accepted?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Payments</span>
+            <p>We accept all major credit and debit cards (Visa, Mastercard, Amex, Discover), PayPal, Apple Pay, Google Pay, and direct bank transfers (ACH/SEPA) for orders over $500. Corporate invoicing is available for teams of 10+. All payments are processed securely via <strong>Stripe</strong> and are PCI DSS Level 1 compliant.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="payments">
+        <div class="acc-header">
+          <div class="acc-q-num">21</div>
+          <div class="acc-q">What is the refund policy?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Refunds</span>
+            <p>Full refunds are available up to <strong>60 days before the event (January 17, 2026)</strong>. 50% refunds are available between 30–60 days before. No refunds are issued within 30 days of the event, but you may transfer your ticket to another person at no charge. If Stackly is cancelled or significantly altered by the organiser, a full refund will be issued automatically within 5 business days.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="payments">
+        <div class="acc-header">
+          <div class="acc-q-num">22</div>
+          <div class="acc-q">How long does it take to receive a refund?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Refunds</span>
+            <p>Approved refunds are processed within <strong>3–5 business days</strong> and typically appear on your statement within 5–10 business days depending on your bank or card provider. PayPal refunds appear within 24 hours. Bank transfer (ACH/SEPA) refunds may take up to 10 business days. You'll receive an email confirmation as soon as the refund is initiated.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="payments">
+        <div class="acc-header">
+          <div class="acc-q-num">23</div>
+          <div class="acc-q">Can I get a tax invoice or receipt for my purchase?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Payments</span>
+            <p>Yes. A formal tax invoice (VAT-compliant where applicable) is automatically emailed after purchase. You can download a PDF receipt at any time from <em>Dashboard → My Orders → Download Invoice</em>. For custom invoicing with purchase order numbers or company details, contact <a href="mailto:billing@stackly.com">billing@stackly.com</a>. W-9 and W-8BEN forms are available on request.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNICAL -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:30px" data-section="technical">
+        <i class="fa-solid fa-screwdriver-wrench" style="color:var(--primary);margin-right:8px"></i>Technical Support
+      </h3>
+
+      <div class="acc-card reveal" data-cat="technical">
+        <div class="acc-header">
+          <div class="acc-q-num">24</div>
+          <div class="acc-q">What browsers and devices are supported for the virtual experience?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Technical</span>
+            <p>The Stackly virtual platform supports <strong>Chrome 100+, Firefox 110+, Safari 16+, and Edge 100+</strong> on desktop. On mobile, use Chrome (Android) or Safari (iOS 16+). We recommend at least <strong>10 Mbps download speed</strong> for HD streams and 25 Mbps for 4K. Dedicated iOS and Android apps are available in the App Store and Google Play for the best mobile experience.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="technical">
+        <div class="acc-header">
+          <div class="acc-q-num">25</div>
+          <div class="acc-q">The live stream is buffering or not loading. What should I do?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Technical</span>
+            <p>Try these steps in order: <strong>(1)</strong> Refresh the page and re-enter the stream. <strong>(2)</strong> Lower the video quality from the settings gear icon (try 720p). <strong>(3)</strong> Clear your browser cache and cookies. <strong>(4)</strong> Disable browser extensions (especially ad-blockers). <strong>(5)</strong> Switch to a wired connection if possible. If issues persist during a live session, our <a href="#">live tech support chat</a> responds within 2 minutes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="technical">
+        <div class="acc-header">
+          <div class="acc-q-num">26</div>
+          <div class="acc-q">My QR code badge isn't scanning at check-in. What do I do?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Technical</span>
+            <p>First, ensure your screen brightness is at maximum. If it still won't scan, the staff at any kiosk can look up your ticket manually via your <strong>name + registered email</strong>. You can also show the alphanumeric code printed below your QR badge as an alternative. If you've lost your confirmation email, log into your dashboard to regenerate and re-send your badge instantly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="technical">
+        <div class="acc-header">
+          <div class="acc-q-num">27</div>
+          <div class="acc-q">How do I connect to the conference WiFi on-site?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Technical</span>
+            <p>Connect to the network <strong>"Stackly_2026"</strong> (no password) and a captive portal will open automatically. Enter your ticket QR code or attendee email to authenticate — this links your device to your badge and unlocks the 10Gbps dedicated conference network. Credentials are included in your physical badge lanyard card. Max 3 devices per attendee. A tech-support desk is located near every main entrance.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN DASHBOARD -->
+      <h3 class="reveal" style="font-size:1.1rem;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-family:'Sora',sans-serif;font-weight:600;margin-bottom:6px;margin-top:30px" data-section="admin">
+        <i class="fa-solid fa-shield-halved" style="color:var(--accent);margin-right:8px"></i>Admin Dashboard
+      </h3>
+
+      <div class="acc-card reveal" data-cat="admin">
+        <div class="acc-header">
+          <div class="acc-q-num">28</div>
+          <div class="acc-q">How do I get access to the Admin Dashboard?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Admin</span>
+            <p>Admin Dashboard access is granted to <strong>verified event organisers, sponsors, and enterprise account holders</strong>. To request access, email <a href="mailto:enterprise@stackly.com">enterprise@stackly.com</a> with your company name, use case, and the number of attendees you're managing. Access is provisioned within 24 hours after verification. All admins are required to enable 2FA before first login.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="admin">
+        <div class="acc-header">
+          <div class="acc-q-num">29</div>
+          <div class="acc-q">What features are available in the Admin Dashboard?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Admin</span>
+            <p>The Admin Dashboard includes: <strong>bulk ticket issuance</strong>, attendee analytics and check-in tracking, session attendance heat-maps, sponsor booth management, real-time notification broadcasting, lead-capture exports (CSV/JSON), custom promo code generation, and a live communications hub. Enterprise accounts also get access to the Stackly API for building custom integrations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-card reveal" data-cat="admin">
+        <div class="acc-header">
+          <div class="acc-q-num">30</div>
+          <div class="acc-q">How do I export attendee data from the Admin Dashboard?</div>
+          <div class="acc-icon"><i class="fa-solid fa-plus"></i></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <span class="acc-tag"><i class="fa-solid fa-tag"></i> Admin</span>
+            <p>Navigate to <em>Admin → Attendees → Export</em>. Choose your date range, filters (e.g. ticket tier, session attended, check-in status), and export format (CSV, XLSX, or JSON). Large exports are queued and delivered to your admin email within minutes. All exports are <strong>GDPR-compliant</strong> — attendees have consented to data collection during registration. PII masking options are available for compliance-sensitive environments.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /faq-group -->
+
+  </div>
+</section>
+
+<!-- ===== SUPPORT CTA SECTION ===== -->
+<section class="support-section">
+  <div class="container">
+    <h2 class="section-title reveal">Still need <span class="grad-text">help?</span></h2>
+    <p class="section-sub reveal">Our dedicated support team is standing by — pick the channel that works best for you.</p>
+    <div class="support-grid">
+      <div class="support-card reveal">
+        <div class="support-icon"><i class="fa-solid fa-comments"></i></div>
+        <h3>Live Chat</h3>
+        <p>Get an instant response from our support team. Available 24/7 during the lead-up to and throughout the conference.</p>
+        <a href="#" class="btn btn-primary"><i class="fa-solid fa-bolt"></i> Start Live Chat</a>
+      </div>
+      <div class="support-card reveal" style="transition-delay:.1s">
+        <div class="support-icon"><i class="fa-solid fa-envelope"></i></div>
+        <h3>Email Support</h3>
+        <p>Send us a detailed message and we'll respond within 2 hours on business days. Attachments and screenshots welcome.</p>
+        <a href="mailto:support@stackly.com" class="btn btn-ghost"><i class="fa-solid fa-paper-plane"></i> Send an Email</a>
+      </div>
+      <div class="support-card reveal" style="transition-delay:.2s">
+        <div class="support-icon"><i class="fa-brands fa-discord"></i></div>
+        <h3>Community Discord</h3>
+        <p>Join 6,000+ attendees in our Discord server. Get peer help, swap schedules, and connect before the event.</p>
+        <a href="#" class="btn btn-ghost"><i class="fa-brands fa-discord"></i> Join Discord</a>
+      </div>
+    </div>
+
+    <div class="support-cta-wrap reveal">
+      <h2>Can't find your answer?</h2>
+      <p>Our events team handles complex queries, group bookings, accessibility requests, and press enquiries. We're here to make Stackly 2026 perfect for you.</p>
+      <div class="support-cta-btns">
+        <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-headset"></i> Contact Events Team</a>
+        <a href="signup.html" class="btn btn-ghost"><i class="fa-solid fa-ticket"></i> Reserve Your Seat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="nav-logo" href="index.html">
+          <img src="./assets/stackly-logo.webp" alt="Stackly Logo" class="logo-img">
+        </a>
+        <p>The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="foot-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="faq.html">Faq</a></div>
+      <div class="foot-col"><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Sign up</a></div>
+      <div class="foot-col"><h4>Contact</h4><p><i class="fa-solid fa-location-dot"></i> Chinna Thirupathi, Salem, Tamil Nadu</p><p><i class="fa-solid fa-envelope"></i> hello@stackly.com</p><p><i class="fa-solid fa-phone"></i> +1 (415) 555-0199</p></div>
+    </div>
+    <div class="foot-bot">© 2026 Stackly Conference. Crafted for builders.</div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+/* ===== Scroll progress + nav + toTop ===== */
+const nav=document.getElementById('nav'),toTop=document.getElementById('toTop'),sp=document.getElementById('scroll-progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  sp.style.width=pct+'%';
+  nav.classList.toggle('scrolled',scrollY>40);
+  toTop.classList.toggle('show',scrollY>500);
+});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* ===== Hamburger ===== */
+const ham=document.getElementById('ham'),nl=document.getElementById('navLinks'),navClose=document.getElementById('navClose'),navOverlay=document.getElementById('navOverlay');
+function openNav(){nl.classList.add('open');navOverlay.classList.add('open');ham.innerHTML='<i class="fa-solid fa-xmark"></i>';document.body.style.overflow='hidden'}
+function closeNav(){nl.classList.remove('open');navOverlay.classList.remove('open');ham.innerHTML='<i class="fa-solid fa-bars"></i>';document.body.style.overflow=''}
+ham.onclick=()=>nl.classList.contains('open')?closeNav():openNav();
+navClose.onclick=closeNav;
+navOverlay.onclick=closeNav;
+nl.querySelectorAll('a').forEach(a=>a.onclick=closeNav);
+
+/* ===== Theme toggle ===== */
+const tb=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme');
+if(saved==='light'){document.body.classList.add('light');tb.innerHTML='<i class="fa-solid fa-sun"></i>'}
+tb.onclick=()=>{document.body.classList.toggle('light');const l=document.body.classList.contains('light');localStorage.setItem('theme',l?'light':'dark');tb.innerHTML=l?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'};
+
+/* ===== Reveal on scroll ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>io.observe(el));
+
+/* ===== Accordion ===== */
+document.querySelectorAll('.acc-header').forEach(header=>{
+  header.addEventListener('click',()=>{
+    const card=header.closest('.acc-card');
+    const body=card.querySelector('.acc-body');
+    const isOpen=card.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.acc-card.open').forEach(c=>{
+      c.classList.remove('open');
+      c.querySelector('.acc-body').style.maxHeight='0';
+    });
+    // Open clicked if it was closed
+    if(!isOpen){
+      card.classList.add('open');
+      body.style.maxHeight=body.scrollHeight+'px';
+    }
+  });
+});
+
+/* ===== Category Filter ===== */
+const pills=document.querySelectorAll('.cat-pill');
+const allCards=document.querySelectorAll('.acc-card');
+const sectionHeaders=document.querySelectorAll('[data-section]');
+const noResults=document.getElementById('noResults');
+const searchInput=document.getElementById('faqSearch');
+const searchCount=document.getElementById('searchCount');
+
+pills.forEach(pill=>{
+  pill.addEventListener('click',()=>{
+    if(searchInput.value.trim()){searchInput.value='';doSearch('');}
+    pills.forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    const cat=pill.dataset.cat;
+    let visible=0;
+    allCards.forEach(card=>{
+      if(cat==='all'||card.dataset.cat===cat){
+        card.classList.remove('hidden-by-search');
+        visible++;
+      } else {
+        card.classList.add('hidden-by-search');
+      }
+    });
+    // section headers
+    sectionHeaders.forEach(h=>{
+      if(cat==='all'||h.dataset.section===cat){
+        h.style.display='';
+      } else {
+        h.style.display='none';
+      }
+    });
+    noResults.classList.toggle('show',visible===0);
+    searchCount.textContent='';
+  });
+});
+
+/* ===== Search ===== */
+function doSearch(q){
+  const term=q.toLowerCase().trim();
+  if(!term){
+    // Reset to active cat filter
+    const activeCat=document.querySelector('.cat-pill.active').dataset.cat;
+    allCards.forEach(card=>{
+      card.classList.toggle('hidden-by-search',activeCat!=='all'&&card.dataset.cat!==activeCat);
+    });
+    sectionHeaders.forEach(h=>h.style.display='');
+    searchCount.textContent='';
+    noResults.classList.remove('show');
+    return;
+  }
+  // Reset pills visual
+  pills.forEach(p=>p.classList.remove('active'));
+  document.querySelector('[data-cat="all"]').classList.add('active');
+
+  let count=0;
+  allCards.forEach(card=>{
+    const text=(card.querySelector('.acc-q').textContent+card.querySelector('.acc-body-inner').textContent).toLowerCase();
+    if(text.includes(term)){
+      card.classList.remove('hidden-by-search');
+      count++;
+    } else {
+      card.classList.add('hidden-by-search');
+      if(card.classList.contains('open')){
+        card.classList.remove('open');
+        card.querySelector('.acc-body').style.maxHeight='0';
+      }
+    }
+  });
+  sectionHeaders.forEach(h=>h.style.display='none');
+  searchCount.textContent=count>0?`${count} result${count!==1?'s':''} found`:'No results found';
+  noResults.classList.toggle('show',count===0);
+}
+
+searchInput.addEventListener('input',e=>doSearch(e.target.value));
+
+/* ===== Mobile overflow guard ===== */
+if(window.innerWidth<=900){
+  document.querySelectorAll('.reveal-left,.reveal-right').forEach(el=>{
+    el.classList.remove('reveal-left','reveal-right');
+    el.classList.add('reveal');
+  });
+}
+</script>
+</body>
+</html>

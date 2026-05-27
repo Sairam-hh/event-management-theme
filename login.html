@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Log in — NEXUS 2026</title>
-<meta name="description" content="Log in to manage your NEXUS 2026 pass."/>
+<title>Log in — Stackly 2026</title>
+<meta name="description" content="Log in to manage your Stackly 2026 pass."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -49,7 +49,8 @@ body.light .nav.scrolled{background:rgba(255,255,255,.7)}
 .nav-cta{display:flex;align-items:center;gap:14px}
 .theme-toggle{background:var(--surface);border:1px solid var(--border);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text);cursor:pointer;transition:.3s}
 .theme-toggle:hover{transform:rotate(20deg);border-color:var(--primary)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;cursor:pointer;border:none;transition:.3s;text-decoration:none;white-space:nowrap;line-height:1}
+.btn span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .btn-primary{background:var(--grad);color:#fff;box-shadow:var(--glow)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 60px rgba(124,92,255,.7)}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
@@ -131,8 +132,10 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 .auth-card h2{text-align:center;font-size:1.8rem;margin-bottom:8px}
 .auth-sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:30px}
 .field{position:relative;margin-bottom:16px}
-.field input{width:100%;padding:16px 16px 16px 46px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.3s}
+.field input{width:100%;padding:16px 16px 16px 46px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.3s;box-shadow:none}
 .field input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,92,255,.18);transform:translateY(-1px)}
+.field input:invalid,.field input:required:invalid{box-shadow:none}
+.field input.invalid{border-color:#ff6b8b;box-shadow:0 0 0 4px rgba(255,107,139,.15)}
 .field input::placeholder{color:var(--muted)}
 .field>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);transition:.3s}
 .field input:focus~i{color:var(--primary)}
@@ -152,30 +155,28 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 .social-btn:hover{border-color:var(--primary);background:rgba(124,92,255,.1);transform:translateY(-2px)}
 .auth-foot{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
 .auth-foot a{color:var(--accent);font-weight:600}
-.back-link{position:fixed;top:90px;left:24px;color:var(--muted);font-size:.9rem;z-index:50;display:flex;align-items:center;gap:8px;transition:.3s}
-.back-link:hover{color:var(--text);transform:translateX(-4px)}
+.back-link{position:fixed;top:84px;left:20px;color:var(--muted);font-size:.88rem;z-index:60;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(11,13,24,.65);border:1px solid var(--border);backdrop-filter:blur(10px);transition:.3s;white-space:nowrap}
+.back-link:hover{color:var(--text);transform:translateX(-4px);border-color:var(--primary)}
+@media(max-width:600px){.back-link{top:74px;left:12px;font-size:.8rem;padding:6px 12px}}
 .strength{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:6px}
 .strength-bar{height:100%;width:0;background:var(--grad);transition:.3s}
+/* Role segmented toggle */
+.role-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:14px;padding:5px;margin-bottom:18px;overflow:hidden}
+.role-seg input{position:absolute;opacity:0;pointer-events:none}
+.role-seg label{position:relative;z-index:2;text-align:center;padding:11px 8px;font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;border-radius:10px;transition:color .25s;display:flex;align-items:center;justify-content:center;gap:8px;user-select:none}
+.role-seg label:focus-within,.role-seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px}
+.role-seg .seg-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--grad);border-radius:10px;box-shadow:var(--glow);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.role-seg input[value="admin"]:checked~.seg-thumb{transform:translateX(100%)}
+.role-seg input[value="user"]:checked+label,.role-seg input[value="admin"]:checked+label{color:#fff}
+.err-msg{color:#ff6b8b;font-size:.8rem;margin:-8px 0 12px;display:none}
+.err-msg.show{display:block}
 @media(max-width:600px){.auth-card{padding:30px 22px}}
 
 </style></head><body>
 <div id="preloader"><div class="loader-ring"></div></div>
 <div id="scroll-progress"></div>
 <div class="nav-overlay" id="navOverlay"></div>
-<nav class="nav" id="nav">
-  <div class="container nav-inner">
-    <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
-    <div class="nav-drawer" id="navLinks">
-      <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
-      <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="">About</a></li><li><a href="services.html" class="">Services</a></li><li><a href="contact.html" class="">Contact</a></li><li><a href="dashboard.html" class="">Dashboard</a></li></ul>
-    </div>
-    <div class="nav-cta">
-      <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
-      <a href="login.html" class="btn btn-ghost">Log in</a>
-      <a href="signup.html" class="btn btn-primary">Get Pass</a>
-      <button class="hamburger" id="ham" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
-    </div>
-  </div>
+
 </nav>
 <video class="auth-video" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-city-at-night-11748-large.mp4" type="video/mp4"></video>
 <div class="auth-bg"></div>
@@ -184,44 +185,73 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
   <div class="auth-card">
     <div class="auth-logo"><img src="./assets/stackly-logo.webp" alt="Stackly" class="logo-img"></div>
     <h2>Welcome <span class="grad-text">back</span></h2>
-    <p class="auth-sub">Log in to manage your NEXUS 2026 pass and schedule.</p>
-    <form id="loginForm" onsubmit="event.preventDefault();const b=this.querySelector('button[type=submit]');b.classList.add('loading');setTimeout(()=>{b.classList.remove('loading');b.innerHTML='<i class=\'fa-solid fa-check\'></i> <span>Welcome!</span>';setTimeout(()=>location.href='dashboard.html',600)},1200)">
-      <div class="field"><input type="email" placeholder="you@company.com" required><i class="fa-solid fa-envelope"></i></div>
-      <div class="field"><input type="password" id="pw" placeholder="Password" required><i class="fa-solid fa-lock"></i><button type="button" class="toggle-pw" onclick="const p=document.getElementById('pw');p.type=p.type==='password'?'text':'password';this.innerHTML=p.type==='password'?'<i class=\'fa-regular fa-eye\'></i>':'<i class=\'fa-regular fa-eye-slash\'></i>'"><i class="fa-regular fa-eye"></i></button></div>
-      <div class="field-row"><label><input type="checkbox"> Remember me</label><a href="#">Forgot password?</a></div>
+    <p class="auth-sub">Log in to manage your Stackly 2026 pass and schedule.</p>
+    <form id="loginForm" novalidate>
+
+      <label class="side-label" style="display:block;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-size:.72rem;margin:4px 0 8px">Sign in as</label>
+      <div class="role-seg" role="radiogroup" aria-label="Select role">
+        <input type="radio" name="role" id="roleUser" value="user" checked>
+        <label for="roleUser"><i class="fa-solid fa-user"></i> User</label>
+        <input type="radio" name="role" id="roleAdmin" value="admin">
+        <label for="roleAdmin"><i class="fa-solid fa-user-shield"></i> Admin</label>
+        <span class="seg-thumb" aria-hidden="true"></span>
+      </div>
+
+
+      <div class="field"><input type="email" id="email" placeholder="you@company.com" autocomplete="email" required maxlength="254"><i class="fa-solid fa-envelope"></i></div>
+      <div class="err-msg" id="errEmail">Please enter a valid email address.</div>
+      <div class="field"><input type="password" id="pw" placeholder="Password" autocomplete="current-password" minlength="8" maxlength="128" required><i class="fa-solid fa-lock"></i><button type="button" class="toggle-pw" aria-label="Show password" onclick="const p=document.getElementById('pw');p.type=p.type==='password'?'text':'password';this.innerHTML=p.type==='password'?'<i class=\'fa-regular fa-eye\'></i>':'<i class=\'fa-regular fa-eye-slash\'></i>'"><i class="fa-regular fa-eye"></i></button></div>
+      <div class="err-msg" id="errPw">Password must be 8+ chars with upper, lower, number &amp; symbol.</div>
+
+    
+
+      <div class="field-row"><label><input type="checkbox" id="remember"> Remember me</label><a href="forgot-password.html">Forgot password?</a></div>
       <button class="btn btn-primary btn-full" type="submit"><span><i class="fa-solid fa-arrow-right-to-bracket"></i> Log in</span></button>
     </form>
+    <script>
+    (function(){
+      const f=document.getElementById('loginForm');
+      const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+      const PW_RE=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+      f.addEventListener('submit',e=>{
+        e.preventDefault();
+        const email=document.getElementById('email').value.trim();
+        const pw=document.getElementById('pw').value;
+        const role=document.querySelector('input[name=role]:checked').value;
+        const remember=document.getElementById('remember').checked;
+        const eE=document.getElementById('errEmail'),eP=document.getElementById('errPw');
+        const emIn=document.getElementById('email'),pwIn=document.getElementById('pw');
+        emIn.classList.remove('invalid');pwIn.classList.remove('invalid');
+        eE.classList.remove('show');eP.classList.remove('show');
+        let ok=true;
+        if(!EMAIL_RE.test(email)||email.length>254){eE.classList.add('show');emIn.classList.add('invalid');ok=false}
+        if(!PW_RE.test(pw)){eP.classList.add('show');pwIn.classList.add('invalid');ok=false}
+        if(!ok)return;
+        const b=f.querySelector('button[type=submit]');b.classList.add('loading');
+        setTimeout(()=>{
+          const session={email,role,name:email.split('@')[0],ts:Date.now()};
+          const store=remember?localStorage:sessionStorage;
+          store.setItem('stackly_auth',JSON.stringify(session));
+          localStorage.setItem('stackly_auth',JSON.stringify(session));
+          b.innerHTML='<i class="fa-solid fa-check"></i> <span>Welcome!</span>';
+          setTimeout(()=>{document.body.style.transition='opacity .35s';document.body.style.opacity='0';setTimeout(()=>location.href=role==='admin'?'admin-dashboard.html':'user-dashboard.html',350)},500);
+        },900);
+      });
+      const clr=(id,errId)=>{const el=document.getElementById(id),er=document.getElementById(errId);if(el&&er)el.addEventListener('input',()=>{er.classList.remove('show');el.classList.remove('invalid')})};
+      clr('email','errEmail');clr('pw','errPw');
+    })();
+    </script>
     <div class="divider">or continue with</div>
     <div class="social-btns">
       <button class="social-btn" aria-label="Google"><i class="fa-brands fa-google"></i></button>
       <button class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></button>
       <button class="social-btn" aria-label="Apple"><i class="fa-brands fa-apple"></i></button>
     </div>
-    <div class="auth-foot">New to NEXUS? <a href="signup.html">Create an account</a></div>
+    <div class="auth-foot">New to Stackly? <a href="signup.html">Create an account</a></div>
   </div>
 </div>
 
-<footer>
-  <div class="container">
-    <div class="foot-grid">
-      <div class="foot-col">
-        <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
-        <p style="margin-top:14px">The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
-        <div class="socials">
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        </div>
-      </div>
-      <div class="foot-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
-      <div class="foot-col"><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="dashboard.html">Dashboard</a></div>
-      <div class="foot-col"><h4>Contact</h4><p><i class="fa-solid fa-location-dot"></i> Moscone Center, SF</p><p><i class="fa-solid fa-envelope"></i> hello@nexus26.com</p><p><i class="fa-solid fa-phone"></i> +1 (415) 555-0199</p></div>
-    </div>
-    <div class="foot-bot">© 2026 NEXUS Conference. Crafted for builders.</div>
-  </div>
-</footer>
+
 <button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 <script>
 window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('preloader').classList.add('done'),400)});
@@ -243,4 +273,5 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;const t=+e.target.dataset.target,d=1600,s=performance.now();const tick=n=>{const p=Math.min(1,(n-s)/d);e.target.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
 document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
 </script>
+<script src="assets/site.js"></script>
 </body></html>

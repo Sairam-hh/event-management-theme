@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Sign up — NEXUS 2026</title>
-<meta name="description" content="Create your NEXUS 2026 account."/>
+<title>Contact — Stackly 2026</title>
+<meta name="description" content="Get in touch with the Stackly team about tickets, sponsorships, or partnerships."/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -121,42 +121,46 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 }
 
 
-.auth-wrap{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:120px 20px 60px;position:relative}
-.auth-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.25}
-.auth-bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(6,7,13,.85),rgba(11,13,24,.95))}
-.auth-card{position:relative;z-index:2;width:100%;max-width:460px;background:rgba(11,13,24,.65);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:24px;padding:44px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:fadeUp .8s cubic-bezier(.2,.7,.2,1)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-.auth-card::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.3;pointer-events:none}
-.auth-logo{display:flex;align-items:center;justify-content:center;margin-bottom:24px}
-.auth-card h2{text-align:center;font-size:1.8rem;margin-bottom:8px}
-.auth-sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:30px}
-.field{position:relative;margin-bottom:16px}
-.field input{width:100%;padding:16px 16px 16px 46px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.3s}
-.field input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,92,255,.18);transform:translateY(-1px)}
-.field input::placeholder{color:var(--muted)}
-.field>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);transition:.3s}
-.field input:focus~i{color:var(--primary)}
-.field .toggle-pw{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:.9rem;padding:6px;transition:.3s}
-.field .toggle-pw:hover{color:var(--primary)}
-.field-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:.88rem}
-.field-row label{display:flex;align-items:center;gap:8px;color:var(--muted);cursor:pointer}
-.field-row a{color:var(--accent)}
-.btn-full{width:100%;justify-content:center;padding:14px;position:relative;overflow:hidden}
-.btn-full.loading{pointer-events:none}
-.btn-full.loading span{opacity:0}
-.btn-full.loading::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;transform:translate(-50%,-50%)}
-.divider{display:flex;align-items:center;gap:14px;margin:24px 0;color:var(--muted);font-size:.82rem}
-.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
-.social-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}
-.social-btn{padding:12px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;color:var(--text);cursor:pointer;transition:.3s;font-size:1.1rem;display:grid;place-items:center}
-.social-btn:hover{border-color:var(--primary);background:rgba(124,92,255,.1);transform:translateY(-2px)}
-.auth-foot{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
-.auth-foot a{color:var(--accent);font-weight:600}
-.back-link{position:fixed;top:90px;left:24px;color:var(--muted);font-size:.9rem;z-index:50;display:flex;align-items:center;gap:8px;transition:.3s}
-.back-link:hover{color:var(--text);transform:translateX(-4px)}
-.strength{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:6px}
-.strength-bar{height:100%;width:0;background:var(--grad);transition:.3s}
-@media(max-width:600px){.auth-card{padding:30px 22px}}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+.contact-cards{display:flex;flex-direction:column;gap:18px}
+.ct-card{padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:18px;transition:.4s;display:flex;gap:16px;align-items:flex-start}
+.ct-card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.4)}
+.ct-icon{width:48px;height:48px;border-radius:12px;background:rgba(124,92,255,.12);color:var(--primary);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+.ct-card:nth-child(2) .ct-icon{background:rgba(34,211,238,.12);color:var(--accent)}
+.ct-card:nth-child(3) .ct-icon{background:rgba(255,79,157,.12);color:var(--pink)}
+.ct-card:nth-child(4) .ct-icon{background:rgba(34,197,94,.12);color:#22c55e}
+.ct-card h4{font-size:1rem;margin-bottom:4px}
+.ct-card p{color:var(--muted);font-size:.9rem}
+.contact-form{padding:36px;background:var(--surface);border:1px solid var(--border);border-radius:22px;backdrop-filter:blur(20px);position:relative;overflow:hidden}
+.contact-form::after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:var(--primary);filter:blur(120px);opacity:.08;top:-100px;right:-100px;pointer-events:none}
+.contact-form>*{position:relative;z-index:1}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.full{grid-template-columns:1fr}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-field label{font-size:.85rem;color:var(--muted)}
+.form-field input,.form-field select,.form-field textarea{padding:14px 16px;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.3s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,92,255,.15)}
+.form-field textarea{min-height:130px;resize:vertical}
+.map-frame{border-radius:20px;overflow:hidden;border:1px solid var(--border);aspect-ratio:21/9;background:linear-gradient(135deg,#0b0d18,#1a1d2e);position:relative}
+.map-frame iframe{width:100%;height:100%;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.6)}
+.support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.sup-card{padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;text-align:center;transition:.4s}
+.sup-card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.4)}
+.sup-card .num{font-family:'Space Grotesk';font-size:2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.soc-card{padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;text-align:center;transition:.4s;display:flex;flex-direction:column;align-items:center;gap:10px}
+.soc-card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.4);background:rgba(124,92,255,.05)}
+.soc-card i{font-size:1.8rem;color:var(--primary);transition:.3s}
+.soc-card:hover i{transform:scale(1.15)}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.3s}
+.faq-item.open{border-color:rgba(124,92,255,.4)}
+.faq-q{padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1rem}
+.faq-q i{transition:.3s;color:var(--primary)}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:.4s;color:var(--muted);font-size:.95rem;line-height:1.7;padding:0 24px}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 22px}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
 
 </style></head><body>
 <div id="preloader"><div class="loader-ring"></div></div>
@@ -164,54 +168,113 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 <div class="nav-overlay" id="navOverlay"></div>
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+    <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.webp" alt="Stackly" class="logo-img"></a>
     <div class="nav-drawer" id="navLinks">
       <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
-      <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="">About</a></li><li><a href="services.html" class="">Services</a></li><li><a href="contact.html" class="">Contact</a></li><li><a href="dashboard.html" class="">Dashboard</a></li></ul>
+      <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="">About</a></li><li><a href="services.html" class="">Services</a></li><li><a href="contact.html" class="active">Contact</a></li><li><a href="faq.html" class="">Faq</a></li></ul>
     </div>
     <div class="nav-cta">
       <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
       <a href="login.html" class="btn btn-ghost">Log in</a>
-      <a href="signup.html" class="btn btn-primary">Get Pass</a>
+      <a href="signup.html" class="btn btn-primary">Sign up</a>
       <button class="hamburger" id="ham" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 </nav>
-<video class="auth-video" autoplay muted loop playsinline preload="metadata"><source src="https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-1610-large.mp4" type="video/mp4"></video>
-<div class="auth-bg"></div>
-<a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
-<div class="auth-wrap">
-  <div class="auth-card" style="max-width:500px">
-    <div class="auth-logo"><img src="./assets/stackly-logo.webp" alt="Stackly" class="logo-img"></div>
-    <h2>Claim your <span class="grad-text">pass</span></h2>
-    <p class="auth-sub">Join 8,500 builders heading to San Francisco this March.</p>
-    <form id="signupForm" onsubmit="event.preventDefault();const b=this.querySelector('button[type=submit]');b.classList.add('loading');setTimeout(()=>{b.classList.remove('loading');b.innerHTML='<i class=\'fa-solid fa-check\'></i> <span>Account created!</span>';setTimeout(()=>location.href='dashboard.html',700)},1200)">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="field"><input placeholder="First name" required><i class="fa-solid fa-user"></i></div>
-        <div class="field"><input placeholder="Last name" required><i class="fa-solid fa-user"></i></div>
-      </div>
-      <div class="field"><input type="email" placeholder="you@company.com" required><i class="fa-solid fa-envelope"></i></div>
-      <div class="field"><input placeholder="Company (optional)"><i class="fa-solid fa-building"></i></div>
-      <div class="field"><input type="password" id="pw2" placeholder="Create password" required oninput="const v=this.value;let s=0;if(v.length>=8)s+=33;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s+=33;if(/\d|[^a-zA-Z0-9]/.test(v))s+=34;document.getElementById('strBar').style.width=s+'%'"><i class="fa-solid fa-lock"></i><button type="button" class="toggle-pw" onclick="const p=document.getElementById('pw2');p.type=p.type==='password'?'text':'password';this.innerHTML=p.type==='password'?'<i class=\'fa-regular fa-eye\'></i>':'<i class=\'fa-regular fa-eye-slash\'></i>'"><i class="fa-regular fa-eye"></i></button></div>
-      <div class="strength"><div class="strength-bar" id="strBar"></div></div>
-      <div class="field-row" style="margin-top:18px"><label><input type="checkbox" required> I agree to the <a href="#">Terms</a></label></div>
-      <button class="btn btn-primary btn-full" type="submit"><span><i class="fa-solid fa-rocket"></i> Create account</span></button>
-    </form>
-    <div class="divider">or sign up with</div>
-    <div class="social-btns">
-      <button class="social-btn" aria-label="Google"><i class="fa-brands fa-google"></i></button>
-      <button class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></button>
-      <button class="social-btn" aria-label="Apple"><i class="fa-brands fa-apple"></i></button>
-    </div>
-    <div class="auth-foot">Already have an account? <a href="login.html">Log in</a></div>
+<header class="page-hero">
+  <div class="hero-bg"></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-1610-large.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="container hero-content">
+    <div class="hero-badge"><span class="dot"></span> We reply within 24 hours</div>
+    <h1>Let's <span class='grad-text'>talk</span></h1>
+    <p class="lead">Tickets, sponsorships, partnerships, press — pick a channel and we'll respond fast.</p>
   </div>
-</div>
+</header>
+<section>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-cards reveal">
+        <div class="ct-card"><div class="ct-icon"><i class="fa-solid fa-envelope"></i></div><div><h4>Email us</h4><p>hello@stackly.com<br/>sponsors@stackly.com</p></div></div>
+        <div class="ct-card"><div class="ct-icon"><i class="fa-solid fa-phone"></i></div><div><h4>Call us</h4><p>+1 (415) 555-0199<br/>Mon–Fri · 9am–6pm PT</p></div></div>
+        <div class="ct-card"><div class="ct-icon"><i class="fa-solid fa-location-dot"></i></div><div><h4>Visit HQ</h4><p>548 Market St, Suite 4242<br/>San Francisco, CA 94104</p></div></div>
+        <div class="ct-card"><div class="ct-icon"><i class="fa-solid fa-headset"></i></div><div><h4>Press & media</h4><p>press@stackly.com<br/>Replies within 24h</p></div></div>
+      </div>
+      <form class="contact-form reveal" onsubmit="event.preventDefault();this.querySelector('button').innerHTML='<i class=\'fa-solid fa-check\'></i> Sent!';setTimeout(()=>this.reset(),1500)">
+        <h3 style="margin-bottom:6px">Send us a message</h3>
+        <p style="color:var(--muted);margin-bottom:24px;font-size:.92rem">Tell us what you're working on — we read every note.</p>
+        <div class="form-row"><div class="form-field"><label>First name</label><input required placeholder="Ada"/></div><div class="form-field"><label>Last name</label><input required placeholder="Lovelace"/></div></div>
+        <div class="form-row"><div class="form-field"><label>Email</label><input type="email" required placeholder="ada@company.com"/></div><div class="form-field"><label>Company</label><input placeholder="Acme Co."/></div></div>
+        <div class="form-row full"><div class="form-field"><label>I'm interested in</label><select><option>General inquiry</option><option>Conference tickets</option><option>Sponsorship</option><option>Press</option><option>Hosting an event with you</option></select></div></div>
+        <div class="form-row full"><div class="form-field"><label>Message</label><textarea required placeholder="A few sentences about what you're building..."></textarea></div></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <h2 class="section-title reveal">Find <span class="grad-text">us</span></h2>
+    <p class="section-sub reveal">Moscone Center, San Francisco — and a small HQ a few blocks away.</p>
+    <div class="map-frame reveal">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-122.4047%2C37.7833%2C-122.4007%2C37.7853&layer=mapnik&marker=37.7843%2C-122.4027" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title reveal">Support <span class="grad-text">response times</span></h2>
+    <p class="section-sub reveal">What to expect when you reach out.</p>
+    <div class="support-grid">
+      <div class="sup-card reveal"><div class="num">&lt;2h</div><div style="color:var(--muted);font-size:.88rem;margin-top:8px">Press inquiries</div></div>
+      <div class="sup-card reveal"><div class="num">&lt;24h</div><div style="color:var(--muted);font-size:.88rem;margin-top:8px">Ticket support</div></div>
+      <div class="sup-card reveal"><div class="num">&lt;48h</div><div style="color:var(--muted);font-size:.88rem;margin-top:8px">Sponsorships</div></div>
+      <div class="sup-card reveal"><div class="num">&lt;72h</div><div style="color:var(--muted);font-size:.88rem;margin-top:8px">Partnerships</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <h2 class="section-title reveal">Or DM us on <span class="grad-text">social</span></h2>
+    <p class="section-sub reveal">We're more responsive in public than you'd expect.</p>
+    <div class="social-grid">
+      <a href="#" class="soc-card reveal"><i class="fa-brands fa-x-twitter"></i><div>@stackly</div></a>
+      <a href="#" class="soc-card reveal"><i class="fa-brands fa-linkedin-in"></i><div>Stackly Conference</div></a>
+      <a href="#" class="soc-card reveal"><i class="fa-brands fa-instagram"></i><div>@stackly</div></a>
+      <a href="#" class="soc-card reveal"><i class="fa-brands fa-youtube"></i><div>/stackly</div></a>
+      <a href="#" class="soc-card reveal"><i class="fa-brands fa-discord"></i><div>discord.gg/stackly</div></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title reveal">Common <span class="grad-text">questions</span></h2>
+    <p class="section-sub reveal">Quick answers to the things we hear most often.</p>
+    <div class="faq-list reveal">
+      <div class="faq-item"><div class="faq-q">Can I sponsor Stackly 2026?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Yes — six sponsorship tiers, fully booked by January 30 most years. Email sponsors@stackly.com for the prospectus.</div></div>
+      <div class="faq-item"><div class="faq-q">Where do I pick up press credentials?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Press check-in opens 7am on Day 1 at the Howard St entrance. ID required.</div></div>
+      <div class="faq-item"><div class="faq-q">Can I propose a talk for next year?<i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">The CFP opens every June for the following March. Sign up to the newsletter to get notified.</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(it=>it.querySelector('.faq-q').addEventListener('click',()=>it.classList.toggle('open')));
+</script>
 
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col">
-        <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+        <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.webp" alt="Stackly" class="logo-img"></a>
         <p style="margin-top:14px">The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
         <div class="socials">
           <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -221,11 +284,11 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
           <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         </div>
       </div>
-      <div class="foot-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
+      <div class="foot-col"><h4>Explore</h4><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="faq.html">Faq</a></div>
       <div class="foot-col"><h4>Account</h4><a href="login.html">Log in</a><a href="signup.html">Sign up</a><a href="dashboard.html">Dashboard</a></div>
-      <div class="foot-col"><h4>Contact</h4><p><i class="fa-solid fa-location-dot"></i> Moscone Center, SF</p><p><i class="fa-solid fa-envelope"></i> hello@nexus26.com</p><p><i class="fa-solid fa-phone"></i> +1 (415) 555-0199</p></div>
+      <div class="foot-col"><h4>Contact</h4><p><i class="fa-solid fa-location-dot"></i> Chinna Thirupathi, Salem, Tamil Nadu</p><p><i class="fa-solid fa-envelope"></i> hello@stackly.com</p><p><i class="fa-solid fa-phone"></i> +1 (415) 555-0199</p></div>
     </div>
-    <div class="foot-bot">© 2026 NEXUS Conference. Crafted for builders.</div>
+    <div class="foot-bot">© 2026 Stackly Conference. Crafted for builders.</div>
   </div>
 </footer>
 <button id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
@@ -249,4 +312,5 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;const t=+e.target.dataset.target,d=1600,s=performance.now();const tick=n=>{const p=Math.min(1,(n-s)/d);e.target.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
 document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
 </script>
+<script src="assets/site.js"></script>
 </body></html>
