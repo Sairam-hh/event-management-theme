@@ -170,14 +170,30 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 .ticket-name{font-size:1.05rem;font-weight:600;margin:8px 0}
 .ticket-meta{color:var(--muted);font-size:.85rem}
 .ticket-qr{position:absolute;top:18px;right:18px;width:60px;height:60px;background:#fff;border-radius:8px;display:grid;place-items:center;color:#0b0d18;font-size:1.6rem}
-.mobile-menu-btn{display:none;position:fixed;bottom:24px;left:24px;width:50px;height:50px;border-radius:50%;background:var(--grad);color:#fff;border:none;z-index:90;box-shadow:var(--glow);cursor:pointer;font-size:1.1rem}
+.mobile-menu-btn{display:none;position:fixed;bottom:24px;left:24px;width:54px;height:54px;border-radius:50%;background:var(--grad);color:#fff;border:none;z-index:150;box-shadow:var(--glow);cursor:pointer;font-size:1.2rem;align-items:center;justify-content:center}
+.dash-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:190;opacity:0;transition:opacity .3s}
+.dash-backdrop.open{display:block;opacity:1}
 @media(max-width:900px){
-  .dash-shell{grid-template-columns:1fr}
-  .dash-side{position:fixed;left:0;top:0;height:100vh;width:260px;z-index:200;transform:translateX(-100%);padding-top:24px}
-  .dash-side.open{transform:translateX(0);box-shadow:20px 0 60px rgba(0,0,0,.4)}
+  .dash-shell{grid-template-columns:1fr;padding-top:72px}
+  .dash-side{position:fixed;left:0;top:0;height:100vh;width:84%;max-width:300px;z-index:200;transform:translateX(-100%);padding:80px 18px 24px}
+  .dash-side.open{transform:translateX(0);box-shadow:20px 0 60px rgba(0,0,0,.5)}
   .mobile-menu-btn{display:grid;place-items:center}
-  .dash-main{padding:20px 16px 100px}
-  .dash-row{grid-template-columns:1fr}
+  .dash-main{padding:16px 14px 110px}
+  .dash-banner{padding:24px 20px;min-height:160px;border-radius:18px;margin-bottom:20px}
+  .dash-banner h1{font-size:1.5rem}
+  .dash-banner p{font-size:.9rem}
+  .dash-row{grid-template-columns:1fr !important;gap:16px;margin-bottom:16px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+  .kpi{padding:16px}
+  .kpi-num{font-size:1.7rem}
+  .kpi-icon{width:34px;height:34px;font-size:.95rem;top:14px;right:14px}
+  .dash-card{padding:18px;border-radius:16px}
+  .chart{height:180px;gap:6px}
+  .tickets-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .kpi-grid{grid-template-columns:1fr}
+  .mobile-menu-btn{bottom:18px;left:18px}
 }
 
 </style></head><body>
@@ -186,7 +202,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
 <div class="nav-overlay" id="navOverlay"></div>
 <nav class="nav" id="nav">
   <div class="container nav-inner">
-    <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+    <a class="nav-logo" href="index.html"><img src="assets/stackly-logo.webp" alt="Stackly" class="logo-img"></a>
     <div class="nav-drawer" id="navLinks">
       <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
       <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="">About</a></li><li><a href="services.html" class="">Services</a></li><li><a href="contact.html" class="">Contact</a></li><li><a href="dashboard.html" class="active">Dashboard</a></li></ul>
@@ -277,13 +293,14 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
     </div>
   </main>
 </div>
-<button class="mobile-menu-btn" onclick="document.getElementById('dashSide').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+<div class="dash-backdrop" id="dashBackdrop" onclick="document.getElementById('dashSide').classList.remove('open');this.classList.remove('open')"></div>
+<button class="mobile-menu-btn" id="dashMenuBtn" aria-label="Open dashboard menu" onclick="var s=document.getElementById('dashSide'),b=document.getElementById('dashBackdrop');s.classList.toggle('open');b.classList.toggle('open');this.innerHTML=s.classList.contains('open')?'<i class=\'fa-solid fa-xmark\'></i>':'<i class=\'fa-solid fa-bars\'></i>'"><i class="fa-solid fa-bars"></i></button>
 
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col">
-        <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.png" alt="Stackly" class="logo-img"></a>
+        <a class="nav-logo" href="index.html"><img src="assets/stackly-logo.webp" alt="Stackly" class="logo-img"></a>
         <p style="margin-top:14px">The premier global conference for the builders, designers, and leaders defining the next era of computing.</p>
         <div class="socials">
           <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
