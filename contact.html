@@ -171,7 +171,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
     <a class="nav-logo" href="index.html"><img src="./assets/stackly-logo.webp" alt="Stackly" class="logo-img"></a>
     <div class="nav-drawer" id="navLinks">
       <button class="nav-close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
-      <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="">About</a></li><li><a href="services.html" class="">Services</a></li><li><a href="contact.html" class="active">Contact</a></li><li><a href="faq.html" class="">Faq</a></li></ul>
+      <ul class="nav-links-list"><li><a href="index.html" class="">Home</a></li><li><a href="about.html" class="">About</a></li><li><a href="services.html" class="">Services</a></li><li><a href="contact.html" class="active">Contact</a></li><li><a href="faq.html" class="">FAQ</a></li></ul>
     </div>
     <div class="nav-cta">
       <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
@@ -204,7 +204,7 @@ footer{background:var(--bg-2);border-top:1px solid var(--border);padding:70px 0 
         <div class="ct-card"><div class="ct-icon"><i class="fa-solid fa-location-dot"></i></div><div><h4>Visit HQ</h4><p>548 Market St, Suite 4242<br/>San Francisco, CA 94104</p></div></div>
         <div class="ct-card"><div class="ct-icon"><i class="fa-solid fa-headset"></i></div><div><h4>Press & media</h4><p>press@stackly.com<br/>Replies within 24h</p></div></div>
       </div>
-      <form class="contact-form reveal" onsubmit="event.preventDefault();this.querySelector('button').innerHTML='<i class=\'fa-solid fa-check\'></i> Sent!';setTimeout(()=>this.reset(),1500)">
+      <form class="contact-form reveal" id="contactForm">
         <h3 style="margin-bottom:6px">Send us a message</h3>
         <p style="color:var(--muted);margin-bottom:24px;font-size:.92rem">Tell us what you're working on — we read every note.</p>
         <div class="form-row"><div class="form-field"><label>First name</label><input required placeholder="Ada"/></div><div class="form-field"><label>Last name</label><input required placeholder="Lovelace"/></div></div>
@@ -311,6 +311,164 @@ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.c
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;const t=+e.target.dataset.target,d=1600,s=performance.now();const tick=n=>{const p=Math.min(1,(n-s)/d);e.target.textContent=Math.floor(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
 document.querySelectorAll('.counter').forEach(el=>cio.observe(el));
+
+
+</script>
+
+<script>
+function showToast(message, type='success') {
+
+  const oldToast = document.querySelector('.custom-toast');
+
+  if(oldToast){
+    oldToast.remove();
+  }
+
+  const toast = document.createElement('div');
+
+  toast.className = 'custom-toast';
+
+  toast.innerHTML = `
+    <i class="fa-solid ${
+      type === 'success'
+      ? 'fa-circle-check'
+      : 'fa-circle-exclamation'
+    }"></i>
+    <span>${message}</span>
+  `;
+
+  // Full styling using JS only
+  toast.style.position = 'fixed';
+  toast.style.top = '30px';
+  toast.style.right = '30px';
+  toast.style.padding = '16px 22px';
+  toast.style.borderRadius = '14px';
+  toast.style.color = '#fff';
+  toast.style.fontFamily = 'Sora, sans-serif';
+  toast.style.fontSize = '.92rem';
+  toast.style.fontWeight = '600';
+  toast.style.display = 'flex';
+  toast.style.alignItems = 'center';
+  toast.style.gap = '10px';
+  toast.style.zIndex = '9999';
+  toast.style.opacity = '0';
+  toast.style.transform = 'translateY(-20px)';
+  toast.style.transition = '.4s ease';
+  toast.style.backdropFilter = 'blur(12px)';
+  toast.style.boxShadow = '0 15px 40px rgba(0,0,0,.25)';
+
+  if(type === 'success'){
+    toast.style.background =
+      'linear-gradient(135deg,#7c5cff,#22d3ee)';
+  } else {
+    toast.style.background =
+      'linear-gradient(135deg,#ff4d6d,#ff758f)';
+  }
+
+  document.body.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+  }, 100);
+
+  setTimeout(() => {
+
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(-20px)';
+
+    setTimeout(() => {
+      toast.remove();
+    }, 400);
+
+  }, 2200);
+}
+
+const form = document.getElementById('contactForm');
+
+if(form){
+
+  form.addEventListener('submit', function(e){
+
+    e.preventDefault();
+
+    const firstName =
+      form.querySelector('input[placeholder="Ada"]');
+
+    const lastName =
+      form.querySelector('input[placeholder="Lovelace"]');
+
+    const email =
+      form.querySelector('input[type="email"]');
+
+    const button =
+      form.querySelector('button');
+
+    const nameRegex = /^[A-Za-z\s]+$/;
+
+    const emailRegex =
+      /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    // First Name Validation
+    if(!nameRegex.test(firstName.value.trim())){
+
+      showToast(
+        'First name should contain only letters.',
+        'error'
+      );
+
+      firstName.focus();
+
+      return;
+    }
+
+    // Last Name Validation
+    if(!nameRegex.test(lastName.value.trim())){
+
+      showToast(
+        'Last name should contain only letters.',
+        'error'
+      );
+
+      lastName.focus();
+
+      return;
+    }
+
+    // Email Validation
+    if(!emailRegex.test(email.value.trim())){
+
+      showToast(
+        'Enter a valid email address.',
+        'error'
+      );
+
+      email.focus();
+
+      return;
+    }
+
+    // Success Toast
+    showToast(
+      'Message sent successfully!',
+      'success'
+    );
+
+    button.innerHTML =
+      '<i class="fa-solid fa-check"></i> Sent!';
+
+    setTimeout(() => {
+
+      form.reset();
+
+      button.innerHTML =
+        '<i class="fa-solid fa-paper-plane"></i> Send message';
+
+    }, 1500);
+
+  });
+
+}
 </script>
 <script src="assets/site.js"></script>
 </body></html>
